@@ -4,7 +4,7 @@
 
 Campus360 is designed to support both full-time students and working professionals who
 require centralized access to academic information, campus navigation, communication
-tools, and administrative services. This section includes two user personas and their user
+tools, and administrative services. It includes two user personas and their user
 journeys.
 
 TODO: Add one or more screenshots of the app, when you finalized the UI.
