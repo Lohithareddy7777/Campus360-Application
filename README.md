@@ -54,7 +54,7 @@ Use
 
 ### Build
 
-TODO: Explain how the whole app can be build as an APK.
+The Campus360 app is built into an APK using Android Studio. After cloning the repository, open the project in Android Studio and let Gradle finish syncing. To build the APK, go to Build → Build Bundle(s) / APK(s) → Build APK(s). Once the build is complete, Android Studio will show a notification with the location of the generated APK file, which can usually be found in the app/build/outputs/apk/debug/ folder. Alternatively, you can also build the APK by running ./gradlew assembleDebug in the terminal. This makes sure the app builds correctly and can be installed on any Android device for testing or demonstration.
 
 ### Test
 
@@ -64,7 +64,7 @@ TODO: Explain how the whole app can be build as an APK.
 
 ### Run
 
-TODO: Explain how to run the app on device or emulator.
+To run the Campus360 app, open the project in Android Studio and make sure the Gradle sync is completed successfully. Connect a physical Android device using a USB cable (with USB debugging enabled) or start an Android Emulator from the Device Manager. Once a device or emulator is selected, click the Run ▶ button in Android Studio. The app will be installed and launched automatically on the selected device. This allows you to explore all features such as searching for locations, viewing floor maps, and navigating through the campus directly from the app interface.
 
 ## License
 
