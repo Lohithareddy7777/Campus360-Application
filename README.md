@@ -67,7 +67,7 @@ TODO: Explain how to run the app on device or emulator.
 
 MIT License
 
-Copyright (c) [year] [fullname]
+Copyright (c) [2025] [Campus360]
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
