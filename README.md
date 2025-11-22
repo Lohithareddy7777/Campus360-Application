@@ -11,7 +11,8 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 ## Architecture Overview
 
-TODO: Add simple diagram that explains the architecture.
+![Architecture](https://github.com/user-attachments/assets/67709731-bcbe-47f5-8125-4cbb8a2ed157)
+
 
 ## User Stories
 
