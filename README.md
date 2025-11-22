@@ -17,11 +17,11 @@ TODO: Add simple diagram that explains the architecture.
 | US1   | As a user,              | I want to search for a lecture room by name or number,             | so that I can arrive on time without confusion.  | TODO                    |
 | US2   | As a user,              | I want to filter locations based on their type,                    | so that I have an overview of all meeting rooms. | Filter options include room types (e.g., Lecture, Meeting, Lab), and applying a filter updates the list/map view.|
 | US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | TODO                    |
-| US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | TODO                    |
+| US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | A list/map of predefined campus Points of Interest (POIs) is accessible, and selecting a POI shows details and navigation option.                    |
 | US5   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
 | US6   | As a visitor,           | I want to find the nearest parking garage or visitor lot           | so that I don’t waste time searching for a place to park.| Search for ”Parking” displays of car and cycle parking.|
 | US7   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
-| US8   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
+| US8   | As a facility cleaner,  |I want a route optimized for visiting multiple designated rooms in sequence, | so that I can complete my rounds in the shortest amount of time.                 |The user selects a list of rooms, and the app calculates and displays the shortest possible route connecting all of them.                  |
 
 ### Development Status
 
