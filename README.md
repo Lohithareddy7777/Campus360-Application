@@ -11,7 +11,9 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 ## Architecture Overview
 
-![Architecture](https://github.com/user-attachments/assets/67709731-bcbe-47f5-8125-4cbb8a2ed157)
+<img width="1024" height="1536" alt="Arc overview" src="https://github.com/user-attachments/assets/fe4b6005-4386-402f-bdd0-211f985d6504" />
+
+The Campus360 application works by using a predefined digital model of the campus buildings to guide users to their desired locations. Instead of relying on GPS, the app uses a graph-based navigation system where important points such as entrances, corridors, stairs, and rooms are represented as nodes, and the pathways between them are represented as edges with distance values. These nodes and connections are stored using structured JSON data and loaded into suitable data structures such as lists and maps within the application. When a user selects their current location (manually or via QR code) and chooses a destination, the app applies Dijkstra’s shortest path algorithm to calculate the most efficient route. The calculated path is then visually displayed on the floor plan along with step-by-step navigation instructions, ensuring accurate and easy indoor guidance.
 
 
 ## User Stories
