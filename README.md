@@ -74,7 +74,7 @@ To run the Campus360 app, open the Campus360 project in Android Studio and wait 
 
 MIT License
 
-Copyright (c) [2025] [Campus360]
+Copyright (c) 2025 Campus360- Saiharshitha Adari, Lohitha Naga Gayathri Yarram, Bhagya Harini Padavala, Sri Harshita Velugubantla
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
