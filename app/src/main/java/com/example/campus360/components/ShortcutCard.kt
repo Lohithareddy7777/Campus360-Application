@@ -1,5 +1,6 @@
 package com.example.campus360.components
 
+import android.view.View
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -22,35 +23,41 @@ fun ShortcutCard(
     bgColor: Color,
     onClick: () -> Unit
 ) {
-    Box(
+    Card(
         modifier = Modifier
             .width(120.dp)
             .height(120.dp)
-            .background(Color.White, RoundedCornerShape(18.dp))
-            .clickable { onClick() }
-            .padding(16.dp)
+            .clickable { onClick() },
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(8.dp)   // <-- ELEVATION HERE
     ) {
-        Column {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(50.dp)
                     .background(bgColor, RoundedCornerShape(12.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(id = icon),
                     contentDescription = null,
-                    tint = Color(0xFF1A2D5A),
-                    modifier = Modifier.size(50.dp)
+                    tint = Color.Unspecified, // Use original icon color
+                    modifier = Modifier.size(36.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = title,
                 fontWeight = FontWeight.Medium,
-                fontSize = 18.sp
+                fontSize = 15.sp
             )
         }
     }
