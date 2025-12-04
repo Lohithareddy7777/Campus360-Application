@@ -20,46 +20,60 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun FeatureCard(
     title: String,
+    subtitle: String,          
     icon: Int,
     bgColor: Color,
     onClick: () -> Unit
 ) {
     Card(
         modifier = Modifier
-            .width(160.dp)      // Standard fixed width suitable for grid layout
-            .height(120.dp)
+            .width(180.dp)
+            .height(150.dp) 
             .clickable { onClick() },
         shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(6.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(10.dp),
+            verticalArrangement = Arrangement.Top
         ) {
-            // Icon Box
+
+            Spacer(modifier = Modifier.height(6.dp))
+
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .background(bgColor, RoundedCornerShape(12.dp)),
+                    .size(50.dp)
+                    .background(bgColor, RoundedCornerShape(15.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(id = icon),
                     contentDescription = title,
-                    tint = Color(0xFF1A2D5A),
-                    modifier = Modifier.size(50.dp)
+                    tint = Color.White,
+                    modifier = Modifier.size(30.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // Title
+            // Main Title
             Text(
                 text = title,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color(0xFF1A2D5A)
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Normal,
+                color = Color.Black
+            )
+
+            Spacer(modifier = Modifier.height(2.dp))
+            
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                color = Color.Gray,
+                fontWeight = FontWeight.Medium
             )
         }
     }
