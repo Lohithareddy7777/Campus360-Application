@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpOffset
 
 @Composable
 fun TopBar(
@@ -59,7 +60,10 @@ fun TopBar(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            modifier = Modifier.background(Color.White)
+            modifier = Modifier
+                .background(Color.White,RoundedCornerShape(16.dp))
+                .width(160.dp),
+            offset = DpOffset(275.dp, 5.dp)
         ) {
             otherModes.forEach { option ->
                 DropdownMenuItem(
