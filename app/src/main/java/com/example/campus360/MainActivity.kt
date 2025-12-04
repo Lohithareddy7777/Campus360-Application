@@ -36,7 +36,9 @@ class MainActivity : ComponentActivity() {
                         selectedMode = mode
                     }
 
-                    selectedMode == "Student" -> StudentHomeScreen()
+                    selectedMode == "Student" -> StudentHomeScreen { newMode ->
+                        selectedMode = newMode
+                    }
                     selectedMode == "Staff" -> Text("Staff Home Screen")
                     selectedMode == "Guest" -> Text("Guest Home Screen")
                 }
