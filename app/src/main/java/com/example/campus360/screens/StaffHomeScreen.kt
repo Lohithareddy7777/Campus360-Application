@@ -19,9 +19,10 @@ import com.example.campus360.components.FeatureCard
 import com.example.campus360.components.ShortcutCard
 
 @Composable
-fun StaffHomeScreen(onModeChange: (String) -> Unit) {
-
-    var selectedTab by remember { mutableStateOf("home") }
+fun StaffHomeScreen(
+    onModeChange: (String) -> Unit,
+    onTabChange: (String) -> Unit
+) {
 
     Box(
         modifier = Modifier
@@ -66,15 +67,15 @@ fun StaffHomeScreen(onModeChange: (String) -> Unit) {
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         FeatureCard(
-                            title = "Sports",
-                            icon = R.drawable.ic_sports,
+                            title = "Staff rooms",
+                            icon = R.drawable.ic_staffroom,
                             bgColor = Color(0xFF006FEE),
                             subtitle = "Explore play areas"
                         ) {}
 
                         FeatureCard(
-                            title = "Events",
-                            icon = R.drawable.ic_events,
+                            title = "Lecture halls",
+                            icon = R.drawable.ic_classroom,
                             bgColor = Color(0xFF00C951),
                             subtitle = "Find out what's new"
                         ) {}
@@ -85,15 +86,15 @@ fun StaffHomeScreen(onModeChange: (String) -> Unit) {
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         FeatureCard(
-                            title = "Classrooms",
-                            icon = R.drawable.ic_classroom,
+                            title = "Meeting rooms",
+                            icon = R.drawable.ic_meetingroom,
                             bgColor = Color(0xFFF0B100),
                             subtitle = "Track your classrooms"
                         ) {}
 
                         FeatureCard(
-                            title = "Thesis Area",
-                            icon = R.drawable.ic_study,
+                            title = "Parking",
+                            icon = R.drawable.ic_parking,
                             bgColor = Color(0xFFFB2C36),
                             subtitle = "Expand your knowledge"
                         ) {}
@@ -149,8 +150,8 @@ fun StaffHomeScreen(onModeChange: (String) -> Unit) {
         // ===================== BOTTOM NAV BAR =====================
         Box(modifier = Modifier.align(Alignment.BottomCenter)) {
             BottomNavBar(
-                selectedTab = selectedTab,
-                onTabSelected = { selectedTab = it }
+                selectedTab = "home",
+                onTabSelected = onTabChange
             )
         }
     }
