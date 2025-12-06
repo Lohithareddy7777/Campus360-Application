@@ -24,9 +24,11 @@ fun LocationDetailsScreen(
     block: String,
     floor: String,
     distance: String,
+    isFavorite: Boolean,
     onBack: () -> Unit,
     onNavigate: () -> Unit,
-    onFavorite: () -> Unit
+    onAddFavorite: () -> Unit,
+    onRemoveFavorite: () -> Unit
 ) {
     BackHandler {
         onBack()
@@ -164,35 +166,31 @@ fun LocationDetailsScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             // Save to Favorites button
+            // Favorite toggle button
             OutlinedButton(
-                onClick = onFavorite,
+                onClick = {
+                    if (isFavorite) onRemoveFavorite() else onAddFavorite()
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(55.dp),
-                border = ButtonDefaults.outlinedButtonBorder(enabled = true)
+                border = ButtonDefaults.outlinedButtonBorder(enabled = true),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = if (isFavorite) Color(0xFFFFF4D6) else Color.White
+                )
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_star),
-                    contentDescription = "Save",
-                    tint = Color(0xFF444444)
+                    contentDescription = "Favorite",
+                    tint = if (isFavorite) Color(0xFFE0A100) else Color(0xFF444444)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Save to Favorites", fontSize = 16.sp)
+                Text(
+                    if (isFavorite) "Remove from Favorites" else "Save to Favorites",
+                    fontSize = 16.sp,
+                    color = if (isFavorite) Color(0xFFE0A100) else Color.Black
+                )
             }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun PreviewLocationDetails() {
-    LocationDetailsScreen (
-        title = "",
-        block = "",
-        floor ="",
-        distance = "",
-        onBack = {},
-        onNavigate = {},
-        onFavorite = {}
-    )
 }

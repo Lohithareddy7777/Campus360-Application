@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import com.example.campus360.data.PreferenceManager
+import com.example.campus360.model.FavouriteItem
 import com.example.campus360.model.LocationItem
 import com.example.campus360.screens.*
 import com.example.campus360.ui.theme.Campus360Theme
@@ -17,6 +18,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             Campus360Theme {
+                val favouriteList = remember { mutableStateListOf<FavouriteItem>() }
 
                 var showSplash by remember { mutableStateOf(true) }
                 var selectedMode by remember { mutableStateOf<String?>(PreferenceManager.getMode(this)) }
@@ -75,8 +77,21 @@ class MainActivity : ComponentActivity() {
                             }
 
                             // ------------- FAVOURITES TAB -------------
-                            "favourites" -> FavouriteBlankScreen(
-                                onBack = { selectedTab = "home" }
+                            "favourites" -> FavouriteScreen(
+                                favorites = favouriteList,
+                                onBack = { selectedTab = "home" },
+                                onOpenDetails = { fav ->
+                                    // Convert FavouriteItem to LocationItem
+                                    selectedLocation = LocationItem(
+                                        title = fav.title,
+                                        block = fav.block,
+                                        floor = fav.floor,
+                                        distance = fav.distance
+                                    )
+                                    selectedTab = "details"
+                                },
+                                onDelete = { fav -> favouriteList.remove(fav) },
+                                onTabChange = { selectedTab = it }
                             )
 
                             // ------------- MAP TAB -------------
@@ -101,15 +116,40 @@ class MainActivity : ComponentActivity() {
                             )
 
                             // ------------- DETAILS "SCREEN" -------------
-                            "details" -> LocationDetailsScreen(
-                                title = selectedLocation?.title ?: "",
-                                block = selectedLocation?.block ?: "",
-                                floor = selectedLocation?.floor ?: "",
-                                distance = selectedLocation?.distance ?: "",
-                                onBack = { selectedTab = "search" },
-                                onNavigate = { /* TODO: start navigation */ },
-                                onFavorite = { /* TODO: save to favourites */ }
-                            )
+                            "details" -> {
+
+                                val isFav = favouriteList.any { it.title == selectedLocation?.title }
+
+                                LocationDetailsScreen(
+                                    title = selectedLocation?.title ?: "",
+                                    block = selectedLocation?.block ?: "",
+                                    floor = selectedLocation?.floor ?: "",
+                                    distance = selectedLocation?.distance ?: "",
+                                    isFavorite = isFav,
+
+                                    onBack = { selectedTab = "search" },
+
+                                    onNavigate = { /* TODO */ },
+
+                                    onAddFavorite = {
+                                        if (selectedLocation != null) {
+                                            favouriteList.add(
+                                                FavouriteItem(
+                                                    title = selectedLocation!!.title,
+                                                    block = selectedLocation!!.block,
+                                                    floor = selectedLocation!!.floor,
+                                                    category = "Lecture Hall",
+                                                    distance = selectedLocation!!.distance
+                                                )
+                                            )
+                                        }
+                                    },
+
+                                    onRemoveFavorite = {
+                                        favouriteList.removeAll { it.title == selectedLocation?.title }
+                                    }
+                                )
+                            }
                         }
                     }
                 }
