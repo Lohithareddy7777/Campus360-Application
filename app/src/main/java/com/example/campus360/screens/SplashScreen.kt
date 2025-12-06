@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import com.example.campus360.components.LoadingDots
 
-
 @Composable
 fun SplashScreen() {
     Box(
@@ -29,7 +28,6 @@ fun SplashScreen() {
             ),
         contentAlignment = Alignment.Center
     ) {
-
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
             Box(

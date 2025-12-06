@@ -1,12 +1,11 @@
 package com.example.campus360.components
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.painterResource
 import com.example.campus360.R
 
 @Composable
@@ -24,7 +23,7 @@ fun BottomNavBar(
             label = { Text("Home") },
             icon = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_home),
+                    painter = androidx.compose.ui.res.painterResource(R.drawable.ic_home),
                     contentDescription = "Home",
                     modifier = Modifier.size(30.dp)
                 )
@@ -37,7 +36,7 @@ fun BottomNavBar(
             label = { Text("Map") },
             icon = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_map),
+                    painter = androidx.compose.ui.res.painterResource(R.drawable.ic_map),
                     contentDescription = "Map",
                     modifier = Modifier.size(30.dp)
                 )
@@ -45,13 +44,13 @@ fun BottomNavBar(
         )
 
         NavigationBarItem(
-            selected = selectedTab == "favorites",
-            onClick = { onTabSelected("favorites") },
-            label = { Text("Favorites") },
+            selected = selectedTab == "favourites",
+            onClick = { onTabSelected("favourites") },
+            label = { Text("Favourites") },
             icon = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_star),
-                    contentDescription = "Favorites",
+                    painter = androidx.compose.ui.res.painterResource(R.drawable.ic_star),
+                    contentDescription = "Favourites",
                     modifier = Modifier.size(30.dp)
                 )
             }

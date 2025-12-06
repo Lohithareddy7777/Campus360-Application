@@ -4,7 +4,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,16 +15,18 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campus360.R
 
+
 @Composable
 fun ModeSelectionScreen(onModeSelected: (String) -> Unit) {
+
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())   // ✅ Enable scrolling
             .background(
                 Brush.verticalGradient(
                     colors = listOf(Color(0xFFF4F8FF), Color.White)
@@ -34,7 +38,6 @@ fun ModeSelectionScreen(onModeSelected: (String) -> Unit) {
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Main header
         Text(
             text = "Select Your Mode",
             fontSize = 26.sp,
@@ -53,7 +56,6 @@ fun ModeSelectionScreen(onModeSelected: (String) -> Unit) {
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Student Mode
         ModeCard(
             icon = R.drawable.ic_student,
             title = "Student",
@@ -62,7 +64,6 @@ fun ModeSelectionScreen(onModeSelected: (String) -> Unit) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Staff
         ModeCard(
             icon = R.drawable.ic_staff,
             title = "Staff",
@@ -71,7 +72,6 @@ fun ModeSelectionScreen(onModeSelected: (String) -> Unit) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Guest
         ModeCard(
             icon = R.drawable.ic_guest,
             title = "Guest",
@@ -88,8 +88,10 @@ fun ModeSelectionScreen(onModeSelected: (String) -> Unit) {
     }
 }
 
+
+
 @Composable
-fun ModeCard(
+private fun ModeCard(
     icon: Int,
     title: String,
     subtitle: String,
@@ -100,7 +102,6 @@ fun ModeCard(
             .fillMaxWidth()
             .background(Color.White, RoundedCornerShape(20.dp))
             .padding(20.dp)
-            .then(Modifier)
             .clickable { onClick() }
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -131,11 +132,4 @@ fun ModeCard(
             }
         }
     }
-}
-
-
-@Preview
-@Composable
-fun PreviewModeSelection() {
-    ModeSelectionScreen {}
 }

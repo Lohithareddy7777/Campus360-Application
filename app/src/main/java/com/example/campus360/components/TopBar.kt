@@ -9,10 +9,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.DpOffset
 
 @Composable
 fun TopBar(
@@ -20,7 +20,6 @@ fun TopBar(
     onModeChange: (String) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-
     val otherModes = listOf("Student", "Staff", "Guest").filter { it != mode }
 
     Box {
@@ -32,7 +31,6 @@ fun TopBar(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             Text(
                 text = "Campus360",
                 fontSize = 26.sp,
@@ -44,7 +42,7 @@ fun TopBar(
                 modifier = Modifier
                     .background(Color(0xFFE8F0FF), RoundedCornerShape(20.dp))
                     .padding(horizontal = 14.dp, vertical = 6.dp)
-                    .clickable { expanded = !expanded },   // Toggle dropdown
+                    .clickable { expanded = !expanded },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -56,14 +54,13 @@ fun TopBar(
             }
         }
 
-        // Dropdown
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             modifier = Modifier
-                .background(Color.White,RoundedCornerShape(16.dp))
+                .background(Color.White, RoundedCornerShape(16.dp))
                 .width(160.dp),
-            offset = DpOffset(275.dp, 5.dp)
+            offset = DpOffset(275.dp, 5.dp)   // adjust if needed for your device
         ) {
             otherModes.forEach { option ->
                 DropdownMenuItem(

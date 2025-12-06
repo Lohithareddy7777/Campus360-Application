@@ -21,8 +21,12 @@ import com.example.campus360.components.ShortcutCard
 @Composable
 fun GuestHomeScreen(
     onModeChange: (String) -> Unit,
-    onTabChange: (String) -> Unit
+    onTabChange: (String) -> Unit,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    onOpenSearch: () -> Unit
 ) {
+    var searchQuery by remember { mutableStateOf("") }
 
     Box(
         modifier = Modifier
@@ -45,8 +49,11 @@ fun GuestHomeScreen(
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
 
                 SearchBar(
-                    placeholder = "Search rooms, labs, offices…",
-                    onClick = { /* TODO */ }
+                    query = searchQuery,
+                    onQueryChange = onSearchQueryChange,
+                    onSearch = { onOpenSearch() },
+                    onClick = { onOpenSearch()
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(26.dp))
