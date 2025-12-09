@@ -1,0 +1,65 @@
+package com.example.campus360.screens.navigation
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.campus360.data.LocationDatabase
+import com.example.campus360.model.LocationItem
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SelectManualLocationScreen(
+    destination: LocationItem,
+    onBack: () -> Unit,
+    onStartFrom: (String) -> Unit
+) {
+    val startingPoints = LocationDatabase.startingPoints
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Select your current location\nTo: ${destination.title}") },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            painter = androidx.compose.ui.res.painterResource(id = com.example.campus360.R.drawable.ic_back),
+                            contentDescription = "Back"
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp)
+        ) {
+
+            Text("Select your current location", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(8.dp))
+
+            LazyColumn {
+                items(startingPoints) { sp ->
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 6.dp)
+                            .clickable { onStartFrom(sp.id) }
+                    ) {
+                        Column(Modifier.padding(16.dp)) {
+                            Text(sp.title, style = MaterialTheme.typography.titleMedium)
+                            Text(sp.subtitle, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
