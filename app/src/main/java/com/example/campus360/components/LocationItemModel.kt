@@ -5,5 +5,4 @@ data class LocationItemModel(
     val building: String,
     val floor: String,
     val category: String,
-    val distance: String
-)
+    val distance: String )
