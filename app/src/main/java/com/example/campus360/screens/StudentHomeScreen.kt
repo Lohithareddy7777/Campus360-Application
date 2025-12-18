@@ -22,6 +22,7 @@ import com.example.campus360.components.ShortcutCard
 @Composable
 fun StudentHomeScreen(onModeChange: (String) -> Unit) {
 
+    // Keeps track of which bottom tab is selected
     var selectedTab by remember { mutableStateOf("home") }
 
     Box(
@@ -30,21 +31,21 @@ fun StudentHomeScreen(onModeChange: (String) -> Unit) {
             .background(Color(0xFFF6F9FF))
     ) {
 
-        // ===================== TOP BAR (Fixed) =====================
-        Column(modifier = Modifier.fillMaxWidth()) {
-            TopBar(mode = "Student", onModeChange = onModeChange)
-        }
-
-        // ===================== MAIN SCROLLABLE CONTENT =====================
+        // ===================== MAIN CONTENT (Scrolls) =====================
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 90.dp, bottom = 90.dp) // space for both bars
                 .verticalScroll(rememberScrollState())
+                .padding(bottom = 90.dp) // space for nav bar
         ) {
+
+            TopBar(mode = "Student", onModeChange = onModeChange)
+
+            Spacer(modifier = Modifier.height(20.dp))
 
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
 
+                // Search Bar
                 SearchBar(
                     placeholder = "Search rooms, labs, offices…",
                     onClick = { /* TODO */ }
@@ -52,6 +53,7 @@ fun StudentHomeScreen(onModeChange: (String) -> Unit) {
 
                 Spacer(modifier = Modifier.height(26.dp))
 
+                // Explore Title
                 Text(
                     text = "Explore",
                     fontSize = 20.sp,
@@ -61,6 +63,7 @@ fun StudentHomeScreen(onModeChange: (String) -> Unit) {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                // Feature Grid
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
 
                     Row(
@@ -70,15 +73,13 @@ fun StudentHomeScreen(onModeChange: (String) -> Unit) {
                         FeatureCard(
                             title = "Sports",
                             icon = R.drawable.ic_sports,
-                            bgColor = Color(0xFF006FEE),
-                            subtitle = "Explore play areas"
+                            bgColor = Color(0xFFEDF7FF)
                         ) {}
 
                         FeatureCard(
                             title = "Events",
                             icon = R.drawable.ic_events,
-                            bgColor = Color(0xFF00C951),
-                            subtitle = "Find out what's new"
+                            bgColor = Color(0xFFFFF3E8)
                         ) {}
                     }
 
@@ -89,21 +90,20 @@ fun StudentHomeScreen(onModeChange: (String) -> Unit) {
                         FeatureCard(
                             title = "Classrooms",
                             icon = R.drawable.ic_classroom,
-                            bgColor = Color(0xFFF0B100),
-                            subtitle = "Track your classrooms"
+                            bgColor = Color(0xFFFFEDED)
                         ) {}
 
                         FeatureCard(
                             title = "Thesis Area",
                             icon = R.drawable.ic_study,
-                            bgColor = Color(0xFFFB2C36),
-                            subtitle = "Expand your knowledge"
+                            bgColor = Color(0xFFEFFBF3)
                         ) {}
                     }
                 }
 
                 Spacer(modifier = Modifier.height(30.dp))
 
+                // Quick Shortcuts
                 Text(
                     text = "Quick Shortcuts",
                     fontSize = 18.sp,
@@ -120,36 +120,43 @@ fun StudentHomeScreen(onModeChange: (String) -> Unit) {
                     ShortcutCard(
                         title = "Library",
                         icon = R.drawable.ic_library,
-                        bgColor = Color(0xFFF3E8FF)
+                        bgColor = Color(0xFFE8EAFE)
                     ) {}
 
                     ShortcutCard(
                         title = "Cafeteria",
                         icon = R.drawable.ic_cafe,
-                        bgColor = Color(0xFFFFEDD4)
+                        bgColor = Color(0xFFFFEDE1)
                     ) {}
 
                     ShortcutCard(
-                        title = "Washroom",
+                        title = "Washrooms",
                         icon = R.drawable.ic_washroom,
-                        bgColor = Color(0xFFCEFAFE)
+                        bgColor = Color(0xFFE8F9FF)
+                    ) {}
+                }
+                Spacer(modifier = Modifier.height(50.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    ShortcutCard(
+                        title = "Emergency",
+                        icon = R.drawable.ic_emergency,
+                        bgColor = Color(0xFFE8EAFE)
                     ) {}
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
 
-                ShortcutCard(
-                    title = "Emergency",
-                    icon = R.drawable.ic_emergency,
-                    bgColor = Color(0xFFFFE2E2)
-                ) {}
-
-                Spacer(modifier = Modifier.height(150.dp))
+                Spacer(modifier = Modifier.height(100.dp))
             }
         }
 
-        // ===================== BOTTOM NAV BAR =====================
-        Box(modifier = Modifier.align(Alignment.BottomCenter)) {
+        // ===================== BOTTOM NAV BAR (Fixed position) =====================
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+        ) {
             BottomNavBar(
                 selectedTab = selectedTab,
                 onTabSelected = { selectedTab = it }
