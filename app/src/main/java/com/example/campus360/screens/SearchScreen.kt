@@ -1,17 +1,18 @@
 package com.example.campus360.screens
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.clickable
+import com.example.campus360.components.BottomNavBar
 import com.example.campus360.components.SearchBar
 import com.example.campus360.components.TopBar
-import com.example.campus360.data.LocationDatabase
+import androidx.compose.material3.HorizontalDivider
 import com.example.campus360.model.LocationItem
 
 @Composable
@@ -20,32 +21,52 @@ fun SearchScreen(
     query: String,
     onQueryChange: (String) -> Unit,
     onModeChange: (String) -> Unit,
+    onTabChange: (String) -> Unit,
     onLocationSelected: (LocationItem) -> Unit
 ) {
-    Column(Modifier.fillMaxSize()) {
+    // Example dummy results
+    val allItems = listOf(
+        LocationItem("Library", "Building A", "1st Floor", "30m"),
+        LocationItem("Cafeteria", "Building B", "Ground Floor", "50m"),
+        LocationItem("Sports Ground", "Outdoor", "N/A", "120m"),
+        LocationItem("Admin Office", "Building C", "2nd Floor", "40m"),
+        LocationItem("Staff Room", "Building D", "3rd Floor", "60m"),
+        LocationItem("Lecture Hall A", "Building E", "1st Floor", "25m"),
+        LocationItem("Washrooms", "Building A", "Ground Floor", "20m")
+    )
+    BackHandler {
+        onTabChange("home")
+    }
+    val filtered = allItems.filter {
+        it.title.contains(query, ignoreCase = true)
+                || it.block.contains(query, ignoreCase = true)
+                || it.floor.contains(query, ignoreCase = true)
+    }
 
-        TopBar(mode = mode, onModeChange = onModeChange)
+    Scaffold(
+        topBar = { TopBar(mode = mode, onModeChange = onModeChange) },
+        bottomBar = {
+            BottomNavBar(
+                selectedTab = "search",  // no tab highlighted but bar visible
+                onTabSelected = onTabChange
+            )
+        }
+    ) { padding ->
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(padding)
                 .padding(16.dp)
         ) {
 
             SearchBar(
                 query = query,
-                onQueryChange = onQueryChange
+                onQueryChange = onQueryChange,
+                onSearch = { /* just filter */ }
             )
 
-            Spacer(Modifier.height(16.dp))
-
-            val filtered = remember(query) {
-                LocationDatabase.locations.filter {
-                    it.title.contains(query, true) ||
-                            it.block.contains(query, true) ||
-                            it.category.contains(query, true)
-                }
-            }
+            Spacer(modifier = Modifier.height(20.dp))
 
             LazyColumn {
                 items(filtered) { item ->
@@ -53,11 +74,13 @@ fun SearchScreen(
                         text = "${item.title} • ${item.block} • ${item.floor}",
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onLocationSelected(item) }
-                            .padding(vertical = 12.dp),
+                            .padding(12.dp)
+                            .clickable { onLocationSelected(item) },
                         style = MaterialTheme.typography.bodyLarge
                     )
+                    HorizontalDivider()
                 }
+
             }
         }
     }
