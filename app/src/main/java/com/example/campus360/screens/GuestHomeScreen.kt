@@ -1,11 +1,10 @@
 package com.example.campus360.screens
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -13,32 +12,37 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campus360.R
-import com.example.campus360.components.*
+import com.example.campus360.components.BottomNavBar
+import com.example.campus360.components.TopBar
+import com.example.campus360.components.SearchBar
+import com.example.campus360.components.FeatureCard
+import com.example.campus360.components.ShortcutCard
 
 @Composable
 fun GuestHomeScreen(
     onModeChange: (String) -> Unit,
+    onTabChange: (String) -> Unit,
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
-    onOpenSearch: () -> Unit,
-    onOpenCategory: (String) -> Unit,
-    onOpenAboutCampus: () -> Unit,
-    onOpenWifi: () -> Unit
+    onOpenSearch: () -> Unit
 ) {
+    var searchQuery by remember { mutableStateOf("") }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFF6F9FF))
     ) {
 
+        // ===================== TOP BAR (Fixed) =====================
         Column(modifier = Modifier.fillMaxWidth()) {
             TopBar(mode = "Guest", onModeChange = onModeChange)
         }
-
+        // ===================== MAIN SCROLLABLE CONTENT =====================
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 90.dp)
+                .padding(top = 91.dp, bottom = 90.dp) // space for both bars
                 .verticalScroll(rememberScrollState())
         ) {
 
@@ -48,7 +52,8 @@ fun GuestHomeScreen(
                     query = searchQuery,
                     onQueryChange = onSearchQueryChange,
                     onSearch = { onOpenSearch() },
-                    onClick = { onOpenSearch() }
+                    onClick = { onOpenSearch()
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(26.dp))
@@ -70,17 +75,17 @@ fun GuestHomeScreen(
                     ) {
                         FeatureCard(
                             title = "Reception",
-                            subtitle = "Explore play areas",
                             icon = R.drawable.ic_reception,
-                            bgColor = Color(0xFF006FEE)
-                        ) { onOpenCategory("Reception") }
+                            bgColor = Color(0xFF006FEE),
+                            subtitle = "Explore play areas"
+                        ) {}
 
                         FeatureCard(
                             title = "Wifi",
-                            subtitle = "Find out what's new",
                             icon = R.drawable.ic_wifi,
-                            bgColor = Color(0xFF00C951)
-                        ) { onOpenWifi() }
+                            bgColor = Color(0xFF00C951),
+                            subtitle = "Find out what's new"
+                        ) {}
                     }
 
                     Row(
@@ -89,17 +94,17 @@ fun GuestHomeScreen(
                     ) {
                         FeatureCard(
                             title = "About Campus",
-                            subtitle = "Track your classrooms",
-                            icon = R.drawable.ic_meetingroom,
-                            bgColor = Color(0xFFF0B100)
-                        ) { onOpenAboutCampus() }
+                            icon = R.drawable.ic_about,
+                            bgColor = Color(0xFFF0B100),
+                            subtitle = "Track your classrooms"
+                        ) {}
 
                         FeatureCard(
                             title = "Parking",
-                            subtitle = "Expand your knowledge",
                             icon = R.drawable.ic_parking,
-                            bgColor = Color(0xFFFB2C36)
-                        ) { onOpenCategory("Parking") }
+                            bgColor = Color(0xFFFB2C36),
+                            subtitle = "Expand your knowledge"
+                        ) {}
                     }
                 }
 
@@ -122,19 +127,19 @@ fun GuestHomeScreen(
                         title = "Library",
                         icon = R.drawable.ic_library,
                         bgColor = Color(0xFFF3E8FF)
-                    ) { onOpenCategory("Library") }
+                    ) {}
 
                     ShortcutCard(
                         title = "Cafeteria",
                         icon = R.drawable.ic_cafe,
                         bgColor = Color(0xFFFFEDD4)
-                    ) { onOpenCategory("Cafeteria") }
+                    ) {}
 
                     ShortcutCard(
                         title = "Washroom",
                         icon = R.drawable.ic_washrooms,
                         bgColor = Color(0xFFCEFAFE)
-                    ) { onOpenCategory("Washroom") }
+                    ) {}
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -143,10 +148,18 @@ fun GuestHomeScreen(
                     title = "Emergency",
                     icon = R.drawable.ic_emergency,
                     bgColor = Color(0xFFFFE2E2)
-                ) { onOpenCategory("Emergency") }
+                ) {}
 
                 Spacer(modifier = Modifier.height(150.dp))
             }
+        }
+
+        // ===================== BOTTOM NAV BAR =====================
+        Box(modifier = Modifier.align(Alignment.BottomCenter)) {
+            BottomNavBar(
+                selectedTab = "home",
+                onTabSelected = onTabChange
+            )
         }
     }
 }
