@@ -58,10 +58,7 @@ Use
 ### Build
 
 After cloning the Campus360 project, open a terminal in the project directory. To generate the APK via the command line, execute:
-
-```sh
 ./gradlew assembleDebug
-```
 
 ### Test
 
@@ -72,9 +69,7 @@ After cloning the Campus360 project, open a terminal in the project directory. T
 ### Run
 
 After opening the Campus360 project in Android Studio, you can run the app directly from the command line by executing:
-```sh
 ./gradlew installDebug
-```
 
 This command builds the app, installs it on a connected device or emulator, and prepares it for immediate testing.
 
