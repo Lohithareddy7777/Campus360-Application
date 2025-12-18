@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,11 +18,10 @@ import com.example.campus360.components.*
 @Composable
 fun StudentHomeScreen(
     onModeChange: (String) -> Unit,
+    onTabChange: (String) -> Unit,
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
-    onOpenSearch: () -> Unit,
-    onOpenCategory: (String) -> Unit,
-    onOpenEvent: () -> Unit
+    onOpenSearch: () -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -37,7 +36,7 @@ fun StudentHomeScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 90.dp)
+                .padding(top = 90.dp, bottom = 90.dp)
                 .verticalScroll(rememberScrollState())
         ) {
 
@@ -72,14 +71,14 @@ fun StudentHomeScreen(
                             subtitle = "Explore play areas",
                             icon = R.drawable.ic_sports,
                             bgColor = Color(0xFF006FEE)
-                        ) { onOpenCategory("Sports") }
+                        ) {}
 
                         FeatureCard(
                             title = "Events",
                             subtitle = "Find out what's new",
                             icon = R.drawable.ic_events,
                             bgColor = Color(0xFF00C951)
-                        ) { onOpenEvent() }
+                        ) {}
                     }
 
                     Row(
@@ -91,14 +90,14 @@ fun StudentHomeScreen(
                             subtitle = "Track your classrooms",
                             icon = R.drawable.ic_classroom,
                             bgColor = Color(0xFFF0B100)
-                        ) { onOpenCategory("Classroom") }
+                        ) {}
 
                         FeatureCard(
                             title = "Thesis Area",
                             subtitle = "Expand your knowledge",
                             icon = R.drawable.ic_study,
                             bgColor = Color(0xFFFB2C36)
-                        ) { onOpenCategory("Thesis") }
+                        ) {}
                     }
                 }
 
@@ -121,19 +120,19 @@ fun StudentHomeScreen(
                         title = "Library",
                         icon = R.drawable.ic_library,
                         bgColor = Color(0xFFF3E8FF)
-                    ) { onOpenCategory("Library") }
+                    ) {}
 
                     ShortcutCard(
                         title = "Cafeteria",
                         icon = R.drawable.ic_cafe,
                         bgColor = Color(0xFFFFEDD4)
-                    ) { onOpenCategory("Cafeteria") }
+                    ) {}
 
                     ShortcutCard(
                         title = "Washroom",
                         icon = R.drawable.ic_washrooms,
                         bgColor = Color(0xFFCEFAFE)
-                    ) { onOpenCategory("Washroom") }
+                    ) {}
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -142,10 +141,17 @@ fun StudentHomeScreen(
                     title = "Emergency",
                     icon = R.drawable.ic_emergency,
                     bgColor = Color(0xFFFFE2E2)
-                ) { onOpenCategory("Emergency") }
+                ) {}
 
                 Spacer(modifier = Modifier.height(150.dp))
             }
+        }
+
+        Box(modifier = Modifier.align(Alignment.BottomCenter)) {
+            BottomNavBar(
+                selectedTab = "home",
+                onTabSelected = onTabChange
+            )
         }
     }
 }
