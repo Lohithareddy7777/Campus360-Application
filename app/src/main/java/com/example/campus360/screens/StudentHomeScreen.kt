@@ -10,43 +10,46 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campus360.R
-import com.example.campus360.components.*
+import com.example.campus360.components.BottomNavBar
+import com.example.campus360.components.TopBar
+import com.example.campus360.components.SearchBar
+import com.example.campus360.components.FeatureCard
+import com.example.campus360.components.ShortcutCard
 
 @Composable
 fun StudentHomeScreen(
     onModeChange: (String) -> Unit,
-    onTabChange: (String) -> Unit,
-    searchQuery: String,
-    onSearchQueryChange: (String) -> Unit,
-    onOpenSearch: () -> Unit
+    onTabChange: (String) -> Unit
 ) {
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFF6F9FF))
     ) {
 
+        // ===================== TOP BAR (Fixed) =====================
         Column(modifier = Modifier.fillMaxWidth()) {
             TopBar(mode = "Student", onModeChange = onModeChange)
         }
 
+        // ===================== MAIN SCROLLABLE CONTENT =====================
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 90.dp, bottom = 90.dp)
+                .padding(top = 90.dp, bottom = 90.dp) // space for both bars
                 .verticalScroll(rememberScrollState())
         ) {
 
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
 
                 SearchBar(
-                    query = searchQuery,
-                    onQueryChange = onSearchQueryChange,
-                    onSearch = { onOpenSearch() },
-                    onClick = { onOpenSearch() }
+                    placeholder = "Search rooms, labs, offices…",
+                    onClick = { /* TODO */ }
                 )
 
                 Spacer(modifier = Modifier.height(26.dp))
@@ -68,16 +71,16 @@ fun StudentHomeScreen(
                     ) {
                         FeatureCard(
                             title = "Sports",
-                            subtitle = "Explore play areas",
                             icon = R.drawable.ic_sports,
-                            bgColor = Color(0xFF006FEE)
+                            bgColor = Color(0xFF006FEE),
+                            subtitle = "Explore play areas"
                         ) {}
 
                         FeatureCard(
                             title = "Events",
-                            subtitle = "Find out what's new",
                             icon = R.drawable.ic_events,
-                            bgColor = Color(0xFF00C951)
+                            bgColor = Color(0xFF00C951),
+                            subtitle = "Find out what's new"
                         ) {}
                     }
 
@@ -87,16 +90,16 @@ fun StudentHomeScreen(
                     ) {
                         FeatureCard(
                             title = "Classrooms",
-                            subtitle = "Track your classrooms",
                             icon = R.drawable.ic_classroom,
-                            bgColor = Color(0xFFF0B100)
+                            bgColor = Color(0xFFF0B100),
+                            subtitle = "Track your classrooms"
                         ) {}
 
                         FeatureCard(
                             title = "Thesis Area",
-                            subtitle = "Expand your knowledge",
                             icon = R.drawable.ic_study,
-                            bgColor = Color(0xFFFB2C36)
+                            bgColor = Color(0xFFFB2C36),
+                            subtitle = "Expand your knowledge"
                         ) {}
                     }
                 }
@@ -147,6 +150,7 @@ fun StudentHomeScreen(
             }
         }
 
+        // ===================== BOTTOM NAV BAR =====================
         Box(modifier = Modifier.align(Alignment.BottomCenter)) {
             BottomNavBar(
                 selectedTab = "home",
@@ -154,4 +158,13 @@ fun StudentHomeScreen(
             )
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PreviewStudentHomeScreen() {
+    StudentHomeScreen(
+        onModeChange = {},
+        onTabChange = {}
+    )
 }

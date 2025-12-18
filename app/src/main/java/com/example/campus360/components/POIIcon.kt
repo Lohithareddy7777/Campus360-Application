@@ -11,14 +11,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun POIIcon(icon: Int, xDp: Int, yDp: Int, onClick: () -> Unit) {
+fun POIIcon(icon: Int, x: Int, y: Int, onClick: () -> Unit) {
     Icon(
         painter = painterResource(id = icon),
         contentDescription = null,
         tint = Color.Unspecified,
         modifier = Modifier
             .size(32.dp)
-            .offset(xDp.dp, yDp.dp)
+            .offset(x.dp, y.dp)
             .clickable { onClick() }
     )
 }

@@ -1,11 +1,16 @@
 package com.example.campus360.components
 
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -22,6 +27,7 @@ fun LoadingDots() {
             RepeatMode.Reverse
         )
     )
+
     val alpha2 by infinite.animateFloat(
         initialValue = 0.3f,
         targetValue = 1f,
@@ -30,6 +36,7 @@ fun LoadingDots() {
             RepeatMode.Reverse
         )
     )
+
     val alpha3 by infinite.animateFloat(
         initialValue = 0.3f,
         targetValue = 1f,
@@ -47,7 +54,7 @@ fun LoadingDots() {
 }
 
 @Composable
-private fun Dot(alpha: Float) {
+fun Dot(alpha: Float) {
     Box(
         modifier = Modifier
             .size(12.dp)
