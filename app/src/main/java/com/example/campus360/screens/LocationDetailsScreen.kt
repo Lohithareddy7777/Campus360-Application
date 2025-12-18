@@ -4,33 +4,40 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campus360.R
-import com.example.campus360.model.LocationItem
+import kotlin.String
+import kotlin.Unit
 
 @Composable
 fun LocationDetailsScreen(
-    location: LocationItem,
-    isFavourite: Boolean,
+    title: String,
+    block: String,
+    floor: String,
+    distance: String,
+    isFavorite: Boolean,
     onBack: () -> Unit,
-    onToggleFavourite: () -> Unit,
-    onStartNavigation: () -> Unit
+    onNavigate: () -> Unit,
+    onAddFavorite: () -> Unit,
+    onRemoveFavorite: () -> Unit
 ) {
-    BackHandler { onBack() }
-
+    BackHandler {
+        onBack()
+    }
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
 
-        // HEADER
+        // ---------------- HEADER ----------------
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -41,6 +48,8 @@ fun LocationDetailsScreen(
                     )
                 )
         ) {
+
+            // Back Button
             IconButton(
                 onClick = onBack,
                 modifier = Modifier
@@ -54,32 +63,23 @@ fun LocationDetailsScreen(
                 )
             }
 
-            IconButton(
-                onClick = onToggleFavourite,
-                modifier = Modifier
-                    .padding(16.dp)
-                    .align(Alignment.TopEnd)
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_star),
-                    contentDescription = "Favourite",
-                    tint = if (isFavourite) Color.Yellow else Color.White
-                )
-            }
-
+            // Title and Tag
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(20.dp)
             ) {
+                // Type label (Example: Lecture Hall)
                 Text(
-                    text = location.category,
+                    text = "Location",
                     color = Color.White.copy(alpha = 0.7f),
                     fontSize = 14.sp
                 )
+
                 Spacer(modifier = Modifier.height(6.dp))
+
                 Text(
-                    text = location.title,
+                    text = title,
                     color = Color.White,
                     fontSize = 34.sp,
                     fontWeight = FontWeight.Bold
@@ -87,43 +87,69 @@ fun LocationDetailsScreen(
             }
         }
 
-        // CONTENT
+        // ---------------- CONTENT ----------------
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(20.dp)
         ) {
 
-            InfoRow(
-                icon = R.drawable.ic_block,
-                label = "Building",
-                value = location.block,
-                tint = Color(0xFF2979FF)
-            )
+            // Block
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_block),
+                    contentDescription = null,
+                    tint = Color(0xFF2979FF)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text("Building", color = Color.Gray, fontSize = 14.sp)
+                    Text(block, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                }
+            }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-            InfoRow(
-                icon = R.drawable.ic_floor,
-                label = "Floor",
-                value = location.floor,
-                tint = Color(0xFF9C27B0)
-            )
+            // Floor
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_floor),
+                    contentDescription = null,
+                    tint = Color(0xFF9C27B0)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text("Floor", color = Color.Gray, fontSize = 14.sp)
+                    Text(floor, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                }
+            }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-            InfoRow(
-                icon = R.drawable.ic_location,
-                label = "Distance",
-                value = location.distance,
-                tint = Color(0xFF4CAF50)
-            )
+            // Distance
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_location),
+                    contentDescription = null,
+                    tint = Color(0xFF4CAF50)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text("Distance", color = Color.Gray, fontSize = 14.sp)
+                    Text(distance, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                }
+            }
 
-            Spacer(Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(40.dp))
 
+            // ---------------- BUTTONS ----------------
+
+            // Start Navigation Button
             Button(
-                onClick = onStartNavigation,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2979FF)),
+                onClick = onNavigate,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF2979FF)
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(55.dp)
@@ -133,50 +159,38 @@ fun LocationDetailsScreen(
                     contentDescription = "Start Navigation",
                     tint = Color.White
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(8.dp))
                 Text("Start Navigation", color = Color.White, fontSize = 16.sp)
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-            // toggle favourite button
+            // Save to Favorites button
+            // Favorite toggle button
             OutlinedButton(
-                onClick = onToggleFavourite,
+                onClick = {
+                    if (isFavorite) onRemoveFavorite() else onAddFavorite()
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(55.dp),
                 border = ButtonDefaults.outlinedButtonBorder(enabled = true),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = if (isFavourite) Color(0xFFFFF3CD) else Color.Transparent
+                    containerColor = if (isFavorite) Color(0xFFFFF4D6) else Color.White
                 )
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_star),
-                    contentDescription = "Favourite",
-                    tint = Color(0xFFB58900)
+                    contentDescription = "Favorite",
+                    tint = if (isFavorite) Color(0xFFE0A100) else Color(0xFF444444)
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    if (isFavourite) "Remove from Favorites" else "Save to Favorites",
-                    fontSize = 16.sp
+                    if (isFavorite) "Remove from Favorites" else "Save to Favorites",
+                    fontSize = 16.sp,
+                    color = if (isFavorite) Color(0xFFE0A100) else Color.Black
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun InfoRow(icon: Int, label: String, value: String, tint: Color) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = null,
-            tint = tint
-        )
-        Spacer(Modifier.width(12.dp))
-        Column {
-            Text(label, color = Color.Gray, fontSize = 14.sp)
-            Text(value, fontSize = 16.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
