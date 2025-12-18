@@ -56,4 +56,3 @@ fun Campus360Theme(
         content = content
     )
 }
-
