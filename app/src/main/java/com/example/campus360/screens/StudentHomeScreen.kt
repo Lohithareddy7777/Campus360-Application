@@ -131,7 +131,7 @@ fun StudentHomeScreen(onModeChange: (String) -> Unit) {
 
                     ShortcutCard(
                         title = "Washroom",
-                        icon = R.drawable.ic_washrooms,
+                        icon = R.drawable.ic_washroom,
                         bgColor = Color(0xFFCEFAFE)
                     ) {}
                 }
