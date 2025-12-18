@@ -16,36 +16,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun SearchBar(
-    placeholder: String,
-    onClick: () -> Unit
-) {
+fun SearchBar(placeholder: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(56.dp) // Increased height
+            .height(52.dp)
             .background(Color.White, RoundedCornerShape(16.dp))
             .clickable { onClick() }
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = 16.dp),
         contentAlignment = Alignment.CenterStart
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-
-            // Bigger Search Icon
-            Icon(
-                painter = painterResource(id = R.drawable.ic_search),
-                contentDescription = null,
-                tint = Color(0xFF4A5C9A),
-                modifier = Modifier.size(28.dp) // ⬅ Increased size
-            )
-
-            Spacer(modifier = Modifier.width(14.dp))
-
-            Text(
-                text = placeholder,
-                color = Color.Gray,
-                fontSize = 16.sp
-            )
+        Row {
+            Icon(painterResource(id = R.drawable.ic_search), contentDescription = null)
+            Spacer(modifier = Modifier.width(50.dp))
+            Text(text = placeholder, color = Color.Gray)
         }
     }
 }
