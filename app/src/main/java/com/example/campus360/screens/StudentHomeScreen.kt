@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campus360.R
@@ -21,10 +20,9 @@ import com.example.campus360.components.FeatureCard
 import com.example.campus360.components.ShortcutCard
 
 @Composable
-fun StudentHomeScreen(
-    onModeChange: (String) -> Unit,
-    onTabChange: (String) -> Unit
-) {
+fun StudentHomeScreen(onModeChange: (String) -> Unit) {
+
+    var selectedTab by remember { mutableStateOf("home") }
 
     Box(
         modifier = Modifier
@@ -153,18 +151,9 @@ fun StudentHomeScreen(
         // ===================== BOTTOM NAV BAR =====================
         Box(modifier = Modifier.align(Alignment.BottomCenter)) {
             BottomNavBar(
-                selectedTab = "home",
-                onTabSelected = onTabChange
+                selectedTab = selectedTab,
+                onTabSelected = { selectedTab = it }
             )
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun PreviewStudentHomeScreen() {
-    StudentHomeScreen(
-        onModeChange = {},
-        onTabChange = {}
-    )
 }
