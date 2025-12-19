@@ -14,11 +14,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campus360.R
-import com.example.campus360.model.LocationItem
+import com.example.campus360.model.LocationItemModel
 
 @Composable
 fun LocationDetailsScreen(
-    location: LocationItem,
+    location: LocationItemModel,
     isFavourite: Boolean,
     onBack: () -> Unit,
     onToggleFavourite: () -> Unit,
@@ -50,7 +50,9 @@ fun LocationDetailsScreen(
                 Icon(
                     painter = painterResource(id = R.drawable.ic_back),
                     contentDescription = "Back",
-                    tint = Color.White
+                    tint = Color.White,
+                    modifier = Modifier
+                        .size(30.dp)
                 )
             }
 
@@ -63,7 +65,8 @@ fun LocationDetailsScreen(
                 Icon(
                     painter = painterResource(id = R.drawable.ic_star),
                     contentDescription = "Favourite",
-                    tint = if (isFavourite) Color.Yellow else Color.White
+                    tint = if (isFavourite) Color.Yellow else Color.White,
+                    modifier = Modifier.size(30.dp)
                 )
             }
 
@@ -79,7 +82,7 @@ fun LocationDetailsScreen(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = location.title,
+                    text = location.name,
                     color = Color.White,
                     fontSize = 34.sp,
                     fontWeight = FontWeight.Bold
@@ -114,8 +117,8 @@ fun LocationDetailsScreen(
 
             InfoRow(
                 icon = R.drawable.ic_location,
-                label = "Distance",
-                value = location.distance,
+                label = "Description",
+                value = location.description,
                 tint = Color(0xFF4CAF50)
             )
 
@@ -131,7 +134,9 @@ fun LocationDetailsScreen(
                 Icon(
                     painter = painterResource(id = R.drawable.ic_navigation),
                     contentDescription = "Start Navigation",
-                    tint = Color.White
+                    tint = Color.White,
+                    modifier = Modifier
+                        .size(30.dp)
                 )
                 Spacer(Modifier.width(8.dp))
                 Text("Start Navigation", color = Color.White, fontSize = 16.sp)
@@ -139,7 +144,6 @@ fun LocationDetailsScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            // toggle favourite button
             OutlinedButton(
                 onClick = onToggleFavourite,
                 modifier = Modifier
@@ -153,7 +157,9 @@ fun LocationDetailsScreen(
                 Icon(
                     painter = painterResource(id = R.drawable.ic_star),
                     contentDescription = "Favourite",
-                    tint = Color(0xFFB58900)
+                    tint = Color(0xFFB58900),
+                    modifier = Modifier
+                        .size(30.dp)
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(

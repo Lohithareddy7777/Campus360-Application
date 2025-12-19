@@ -6,7 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.campus360.components.LocationItemModel
+import com.example.campus360.model.LocationItemModel
 
 @Composable
 fun LocationItem(
@@ -25,9 +25,9 @@ fun LocationItem(
         ) {
             Column {
                 Text(text = item.name, style = MaterialTheme.typography.titleMedium)
-                Text("${item.building} • ${item.floor}")
+                Text("${item.block} • ${item.floor}")
                 Text(item.category, color = MaterialTheme.colorScheme.primary)
-                Text(item.distance)
+                Text(item.description)
             }
 
             Button(onClick = { onNavigateClick(item) }) {

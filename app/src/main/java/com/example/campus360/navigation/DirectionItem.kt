@@ -1,4 +1,4 @@
-package com.example.campus360.components.navigation
+package com.example.campus360.navigation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Icon
@@ -19,10 +19,6 @@ fun DirectionItem(step: DirectionStep) {
             .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Icon(
-            painter = painterResource(id = R.drawable.ic_back),
-            contentDescription = null
-        )
         Column {
             Text(step.instruction, style = MaterialTheme.typography.bodyLarge)
             Text(step.distanceText, style = MaterialTheme.typography.bodySmall)

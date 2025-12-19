@@ -23,7 +23,7 @@ data class CampusEvent(
 fun EventsScreen(
     onBack: () -> Unit
 ) {
-    // Temporary dummy event list (will be replaced with local database later)
+
     val events = listOf(
         CampusEvent(
             id = "1",

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.campus360.model.FavouriteItem
 
@@ -19,14 +20,15 @@ fun FavouriteCard(
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .fillMaxWidth()
             .clickable { onClick() },
-        elevation = CardDefaults.cardElevation(4.dp)
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text(item.title, style = MaterialTheme.typography.titleMedium)
+                Text(item.name, style = MaterialTheme.typography.titleMedium)
                 Text("${item.block} • ${item.floor}")
             }
             IconButton(onClick = onDelete) {

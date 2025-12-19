@@ -7,16 +7,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.campus360.data.LocationDatabase
-import com.example.campus360.model.LocationItem
+import com.example.campus360.model.LocationItemModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CategoryListScreen(
     category: String,
     onBack: () -> Unit,
-    onOpenDetails: (LocationItem) -> Unit
+    onOpenDetails: (LocationItemModel) -> Unit
 ) {
     val items = LocationDatabase.locations.filter { it.category == category }
 
@@ -45,13 +46,15 @@ fun CategoryListScreen(
         ) {
             items(items) { loc ->
                 Card(
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 6.dp)
-                        .clickable { onOpenDetails(loc) }
+                        .clickable { onOpenDetails(loc)}
                 ) {
                     Column(Modifier.padding(16.dp)) {
-                        Text(loc.title, style = MaterialTheme.typography.titleMedium)
+                        Text(loc.name, style = MaterialTheme.typography.titleMedium)
                         Text("${loc.block} • ${loc.floor}")
                     }
                 }

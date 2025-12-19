@@ -12,7 +12,7 @@ import androidx.compose.foundation.clickable
 import com.example.campus360.components.SearchBar
 import com.example.campus360.components.TopBar
 import com.example.campus360.data.LocationDatabase
-import com.example.campus360.model.LocationItem
+import com.example.campus360.model.LocationItemModel
 
 @Composable
 fun SearchScreen(
@@ -20,7 +20,7 @@ fun SearchScreen(
     query: String,
     onQueryChange: (String) -> Unit,
     onModeChange: (String) -> Unit,
-    onLocationSelected: (LocationItem) -> Unit
+    onLocationSelected: (LocationItemModel) -> Unit
 ) {
     Column(Modifier.fillMaxSize()) {
 
@@ -41,7 +41,7 @@ fun SearchScreen(
 
             val filtered = remember(query) {
                 LocationDatabase.locations.filter {
-                    it.title.contains(query, true) ||
+                    it.name.contains(query, true) ||
                             it.block.contains(query, true) ||
                             it.category.contains(query, true)
                 }
@@ -50,7 +50,7 @@ fun SearchScreen(
             LazyColumn {
                 items(filtered) { item ->
                     Text(
-                        text = "${item.title} • ${item.block} • ${item.floor}",
+                        text = "${item.name} • ${item.block} • ${item.floor}",
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onLocationSelected(item) }

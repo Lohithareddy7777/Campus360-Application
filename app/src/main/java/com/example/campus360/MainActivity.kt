@@ -17,35 +17,25 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             Campus360Theme {
-
                 var showSplash by rememberSaveable { mutableStateOf(true) }
-
-                // Mode is persisted using PreferenceManager
                 var selectedMode by rememberSaveable {
                     mutableStateOf(PreferenceManager.getMode(this))
                 }
-
-                // favourites are stored as list of location IDs
                 var favouriteIds by rememberSaveable { mutableStateOf(listOf<String>()) }
-
                 LaunchedEffect(Unit) {
                     delay(3000)
                     showSplash = false
                 }
-
                 when {
                     showSplash -> {
                         com.example.campus360.screens.SplashScreen()
                     }
-
-                    // first ever launch – no mode stored yet
                     selectedMode == null -> {
                         com.example.campus360.screens.ModeSelectionScreen { mode ->
                             selectedMode = mode
                             PreferenceManager.saveMode(this, mode)
                         }
                     }
-
                     else -> {
                         AppNavigation(
                             mode = selectedMode!!,

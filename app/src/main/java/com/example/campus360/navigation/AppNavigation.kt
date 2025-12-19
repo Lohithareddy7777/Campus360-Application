@@ -11,7 +11,6 @@ import com.example.campus360.components.BottomNavBar
 import com.example.campus360.data.LocationDatabase
 import com.example.campus360.model.FavouriteItem
 import com.example.campus360.screens.*
-import com.example.campus360.screens.navigation.*
 import com.example.campus360.screens.CategoryListScreen
 
 @Composable
@@ -31,8 +30,9 @@ fun AppNavigation(
             LocationDatabase.locations.find { it.id == id }?.let {
                 FavouriteItem(
                     id = it.id,
-                    title = it.title,
+                    name = it.name,
                     block = it.block,
+                    category = it.category,
                     floor = it.floor
                 )
             }
@@ -114,9 +114,13 @@ fun AppNavigation(
                     onModeChange = onModeChange,
                     onBlockClicked = { blockId ->
                         navController.navigate("block_floor/$blockId/0")
+                    },
+                    onPoiClicked = { locationId ->
+                        navController.navigate("details/$locationId")
                     }
                 )
             }
+
 
             composable(
                 "block_floor/{blockId}/{floor}",
@@ -198,13 +202,12 @@ fun AppNavigation(
                 )
             }
 
-            // ---------------- WIFI ----------------
             composable("events") {
                 EventsScreen(
                     onBack = { navController.popBackStack() }
                 )
             }
-            // ---------------- FIND LOCATION ----------------
+
             composable(
                 "find_location/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -220,7 +223,7 @@ fun AppNavigation(
                 )
             }
 
-            // ---------------- SELECT MANUAL ----------------
+
             composable(
                 "select_manual/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -237,7 +240,7 @@ fun AppNavigation(
                 )
             }
 
-            // ---------------- NAVIGATION STEPS ----------------
+
             composable(
                 "navigation_steps/{destId}/{startId}",
                 arguments = listOf(
@@ -260,7 +263,7 @@ fun AppNavigation(
                 )
             }
 
-            // ---------------- DESTINATION REACHED ----------------
+
             composable(
                 "destination_reached/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -270,9 +273,6 @@ fun AppNavigation(
 
                 DestinationReachedScreen(
                     destination = dest,
-                    onBackToDetails = {
-                        navController.popBackStack("details/$id", false)
-                    },
                     onBackHome = {
                         navController.navigate("home") {
                             popUpTo("home") { inclusive = true }
