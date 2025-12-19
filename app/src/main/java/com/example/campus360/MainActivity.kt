@@ -3,45 +3,58 @@ package com.example.campus360
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.campus360.data.PreferenceManager
+import com.example.campus360.navigation.AppNavigation
 import com.example.campus360.ui.theme.Campus360Theme
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
         setContent {
             Campus360Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                var showSplash by rememberSaveable { mutableStateOf(true) }
+                var selectedMode by rememberSaveable {
+                    mutableStateOf(PreferenceManager.getMode(this))
+                }
+                var favouriteIds by rememberSaveable { mutableStateOf(listOf<String>()) }
+                LaunchedEffect(Unit) {
+                    delay(3000)
+                    showSplash = false
+                }
+                when {
+                    showSplash -> {
+                        com.example.campus360.screens.SplashScreen()
+                    }
+                    selectedMode == null -> {
+                        com.example.campus360.screens.ModeSelectionScreen { mode ->
+                            selectedMode = mode
+                            PreferenceManager.saveMode(this, mode)
+                        }
+                    }
+                    else -> {
+                        AppNavigation(
+                            mode = selectedMode!!,
+                            onModeChange = { newMode ->
+                                selectedMode = newMode
+                                PreferenceManager.saveMode(this, newMode)
+                            },
+                            favouriteIds = favouriteIds,
+                            onToggleFavourite = { id ->
+                                favouriteIds =
+                                    if (favouriteIds.contains(id))
+                                        favouriteIds - id
+                                    else
+                                        favouriteIds + id
+                            }
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Campus360Theme {
-        Greeting("Android")
     }
 }
