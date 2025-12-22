@@ -8,17 +8,18 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.example.campus360.components.BottomNavBar
+import com.example.campus360.data.CurrentLocationManager
 import com.example.campus360.data.LocationDatabase
 import com.example.campus360.model.FavouriteItem
 import com.example.campus360.screens.*
-import com.example.campus360.screens.CategoryListScreen
 
 @Composable
 fun AppNavigation(
     mode: String,
     onModeChange: (String) -> Unit,
     favouriteIds: List<String>,
-    onToggleFavourite: (String) -> Unit
+    onToggleFavourite: (String) -> Unit,
+    onLaunchQrScanner: () -> Unit // ✅ NEW
 ) {
     val navController = rememberNavController()
 
@@ -71,15 +72,12 @@ fun AppNavigation(
             // ---------------- HOME ----------------
             composable("home") {
                 when (mode) {
-
                     "Student" -> StudentHomeScreen(
                         onModeChange = onModeChange,
                         searchQuery = searchQuery,
                         onSearchQueryChange = { searchQuery = it },
                         onOpenSearch = { navController.navigate("search") },
-                        onOpenCategory = { category ->
-                            navController.navigate("category/$category")
-                        },
+                        onOpenCategory = { category -> navController.navigate("category/$category") },
                         onOpenEvent = { navController.navigate("events") }
                     )
 
@@ -88,9 +86,7 @@ fun AppNavigation(
                         searchQuery = searchQuery,
                         onSearchQueryChange = { searchQuery = it },
                         onOpenSearch = { navController.navigate("search") },
-                        onOpenCategory = { category ->
-                            navController.navigate("category/$category")
-                        }
+                        onOpenCategory = { category -> navController.navigate("category/$category") }
                     )
 
                     "Guest" -> GuestHomeScreen(
@@ -98,9 +94,7 @@ fun AppNavigation(
                         searchQuery = searchQuery,
                         onSearchQueryChange = { searchQuery = it },
                         onOpenSearch = { navController.navigate("search") },
-                        onOpenCategory = { category ->
-                            navController.navigate("category/$category")
-                        },
+                        onOpenCategory = { category -> navController.navigate("category/$category") },
                         onOpenAboutCampus = { navController.navigate("about_campus") },
                         onOpenWifi = { navController.navigate("wifi") },
                     )
@@ -112,15 +106,10 @@ fun AppNavigation(
                 CampusMapScreen(
                     mode = mode,
                     onModeChange = onModeChange,
-                    onBlockClicked = { blockId ->
-                        navController.navigate("block_floor/$blockId/0")
-                    },
-                    onPoiClicked = { locationId ->
-                        navController.navigate("details/$locationId")
-                    }
+                    onBlockClicked = { blockId -> navController.navigate("block_floor/$blockId/0") },
+                    onPoiClicked = { locationId -> navController.navigate("details/$locationId") }
                 )
             }
-
 
             composable(
                 "block_floor/{blockId}/{floor}",
@@ -149,9 +138,7 @@ fun AppNavigation(
                 FavouriteScreen(
                     favourites = favourites,
                     onBack = { navController.popBackStack() },
-                    onOpenDetails = { fav ->
-                        navController.navigate("details/${fav.id}")
-                    },
+                    onOpenDetails = { fav -> navController.navigate("details/${fav.id}") },
                     onDelete = { fav -> onToggleFavourite(fav.id) }
                 )
             }
@@ -163,9 +150,7 @@ fun AppNavigation(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
                     onModeChange = onModeChange,
-                    onLocationSelected = { loc ->
-                        navController.navigate("details/${loc.id}")
-                    }
+                    onLocationSelected = { loc -> navController.navigate("details/${loc.id}") }
                 )
             }
 
@@ -183,47 +168,44 @@ fun AppNavigation(
                     isFavourite = isFav,
                     onBack = { navController.popBackStack() },
                     onToggleFavourite = { onToggleFavourite(id) },
-                    onStartNavigation = {
-                        navController.navigate("find_location/$id")
-                    }
+                    onStartNavigation = { navController.navigate("find_location/$id") }
                 )
             }
+
             // ---------------- ABOUT CAMPUS ----------------
-            composable("about_campus") {
-                AboutCampusScreen(
-                    onBack = { navController.popBackStack() }
-                )
-            }
+            composable("about_campus") { AboutCampusScreen(onBack = { navController.popBackStack() }) }
 
             // ---------------- WIFI ----------------
-            composable("wifi") {
-                WifiScreen(
-                    onBack = { navController.popBackStack() }
-                )
-            }
+            composable("wifi") { WifiScreen(onBack = { navController.popBackStack() }) }
 
-            composable("events") {
-                EventsScreen(
-                    onBack = { navController.popBackStack() }
-                )
-            }
+            composable("events") { EventsScreen(onBack = { navController.popBackStack() }) }
 
+            // ---------------- FIND LOCATION ----------------
+            // ---------------- FIND LOCATION ----------------
             composable(
                 "find_location/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
             ) { entry ->
-                val id = entry.arguments?.getString("destId")!!
-                val dest = LocationDatabase.locations.first { it.id == id }
+                val destId = entry.arguments?.getString("destId")!!
+                val dest = LocationDatabase.locations.first { it.id == destId }
 
                 FindLocationScreen(
                     destination = dest,
                     onBack = { navController.popBackStack() },
-                    onScanQr = { navController.navigate("select_manual/$id") },
-                    onSelectManual = { navController.navigate("select_manual/$id") }
+
+                    // Launch QR scanner
+                    onScanQr = {
+                        onLaunchQrScanner()
+                    },
+
+                    // Manual start selection
+                    onSelectManual = {
+                        navController.navigate("select_manual/$destId")
+                    }
                 )
             }
 
-
+            // ---------------- SELECT MANUAL ----------------
             composable(
                 "select_manual/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -240,7 +222,7 @@ fun AppNavigation(
                 )
             }
 
-
+            // ---------------- NAVIGATION STEPS ----------------
             composable(
                 "navigation_steps/{destId}/{startId}",
                 arguments = listOf(
@@ -263,7 +245,7 @@ fun AppNavigation(
                 )
             }
 
-
+            // ---------------- DESTINATION REACHED ----------------
             composable(
                 "destination_reached/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -291,9 +273,7 @@ fun AppNavigation(
                 CategoryListScreen(
                     category = category,
                     onBack = { navController.popBackStack() },
-                    onOpenDetails = { loc ->
-                        navController.navigate("details/${loc.id}")
-                    }
+                    onOpenDetails = { loc -> navController.navigate("details/${loc.id}") }
                 )
             }
         }
