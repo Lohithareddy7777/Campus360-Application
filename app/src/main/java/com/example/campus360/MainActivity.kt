@@ -84,13 +84,11 @@ class MainActivity : ComponentActivity() {
             val nodeId = data?.getStringExtra(QRScannerActivity.EXTRA_QR_RESULT)?.trim()
             if (nodeId.isNullOrBlank()) return
 
-            // ✅ Validate: nodeId must exist in GraphDatabase
             if (!LocationValidator.isValidGraphNode(nodeId)) {
                 Toast.makeText(this, "Invalid QR (unknown node): $nodeId", Toast.LENGTH_LONG).show()
                 return
             }
 
-            // ✅ Store current location for navigation
             CurrentLocationManager.set(nodeId)
             Toast.makeText(this, "Current location set: $nodeId", Toast.LENGTH_SHORT).show()
         }
