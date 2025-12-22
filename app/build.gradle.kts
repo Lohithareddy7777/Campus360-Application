@@ -40,7 +40,7 @@ android {
         compose = true
     }
 
-    // ✅ LINT FIX (THIS WAS MISSING / DUPLICATED BEFORE)
+
     lint {
         abortOnError = false
         checkReleaseBuilds = false
