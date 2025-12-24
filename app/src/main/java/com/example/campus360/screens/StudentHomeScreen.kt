@@ -91,14 +91,14 @@ fun StudentHomeScreen(
                             subtitle = "Track your classrooms",
                             icon = R.drawable.ic_classroom,
                             bgColor = Color(0xFFF0B100)
-                        ) { onOpenCategory("Classroom") }
+                        ) { onOpenCategory("Lecture Hall") }
 
                         FeatureCard(
                             title = "Thesis Area",
                             subtitle = "Expand your knowledge",
                             icon = R.drawable.ic_study,
                             bgColor = Color(0xFFFB2C36)
-                        ) { onOpenCategory("Thesis") }
+                        ) { onOpenCategory("Thesis Area") }
                     }
                 }
 

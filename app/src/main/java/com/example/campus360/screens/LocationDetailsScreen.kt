@@ -30,7 +30,6 @@ fun LocationDetailsScreen(
         modifier = Modifier.fillMaxSize()
     ) {
 
-        // HEADER
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -118,7 +117,7 @@ fun LocationDetailsScreen(
             InfoRow(
                 icon = R.drawable.ic_location,
                 label = "Description",
-                value = location.description,
+                value = location.category,
                 tint = Color(0xFF4CAF50)
             )
 
