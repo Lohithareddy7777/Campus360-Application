@@ -13,13 +13,14 @@ import com.example.campus360.data.LocationDatabase
 import com.example.campus360.model.FavouriteItem
 import com.example.campus360.screens.*
 
+
 @Composable
 fun AppNavigation(
     mode: String,
     onModeChange: (String) -> Unit,
     favouriteIds: List<String>,
     onToggleFavourite: (String) -> Unit,
-    onLaunchQrScanner: () -> Unit // ✅ NEW
+    onLaunchQrScanner: () -> Unit 
 ) {
     val navController = rememberNavController()
 

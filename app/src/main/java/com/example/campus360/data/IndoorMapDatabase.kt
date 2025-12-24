@@ -10,17 +10,28 @@ object IndoorMapDatabase {
         "C" to listOf(
             FloorPlan(blockId = "C", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.c2),
             FloorPlan(blockId = "C", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.c3),
-            FloorPlan(blockId = "C", floorIndex = 2, label = "Floor 2", imageRes = R.drawable.c4),
-            FloorPlan(blockId = "C", floorIndex = 3, label = "Floor 3", imageRes = R.drawable.c5),
+            FloorPlan(blockId = "C", floorIndex = 2, label = "Floor 2", imageRes = R.drawable.c4)
         ),
         "G" to listOf(
             FloorPlan(blockId = "G", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.g2),
-            FloorPlan(blockId = "G", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.g3),
-            FloorPlan(blockId = "G", floorIndex = 2, label = "Floor 2", imageRes = R.drawable.g4),
-            FloorPlan(blockId = "G", floorIndex = 3, label = "Floor 3", imageRes = R.drawable.g5),
+            FloorPlan(blockId = "G", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.g3)
         ),
         "H" to listOf(
-            FloorPlan(blockId = "H", floorIndex = 2, label = "Floor 3", imageRes = R.drawable.h3),
+            FloorPlan(blockId = "H", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.h3),
+            FloorPlan(blockId = "H", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.c5)
+        ),
+        "J" to listOf(
+            FloorPlan(blockId = "J", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.h3),
+            FloorPlan(blockId = "J", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.h3),
+            FloorPlan(blockId = "J", floorIndex = 2, label = "Floor 2", imageRes = R.drawable.h3),
+            ),
+        "D" to listOf(
+            FloorPlan(blockId = "D", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.h3),
+            FloorPlan(blockId = "D", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.g4)
+        ),
+        "A" to listOf(
+            FloorPlan(blockId = "A", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.g5),
+            FloorPlan(blockId = "A", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.g4)
         )
     )
 

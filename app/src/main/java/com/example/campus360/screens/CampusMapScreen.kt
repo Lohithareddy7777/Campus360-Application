@@ -4,6 +4,7 @@ package com.example.campus360.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.example.campus360.R
 import com.example.campus360.components.POIIcon
 import com.example.campus360.components.TopBar
@@ -17,7 +18,7 @@ fun CampusMapScreen(
     mode: String,
     onModeChange: (String) -> Unit,
     onBlockClicked: (String) -> Unit,
-    onPoiClicked: (String) -> Unit  // NEW
+    onPoiClicked: (String) -> Unit
 ) {
     val pois = LocationDatabase.getCampusPoisForMode(mode)
 
@@ -48,12 +49,11 @@ fun CampusMapScreen(
                             }
                         }
                         else -> {
-                            // Click POI → Location details
                             val iconRes = when (loc.category) {
-                                "Library" -> R.drawable.ic_library
-                                "Cafeteria" -> R.drawable.ic_cafe
-                                "Sports" -> R.drawable.ic_sports
-                                else -> R.drawable.ic_location
+                                "Library" -> R.drawable.ic_loc
+                                "Cafeteria" -> R.drawable.ic_loc
+                                "Sports" -> R.drawable.ic_loc
+                                else -> R.drawable.ic_loc
                             }
 
                             POIIcon(

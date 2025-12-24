@@ -1,10 +1,11 @@
 package com.example.campus360.data
 
 import com.example.campus360.model.DirectionStep
+import com.example.campus360.model.EdgeType
+import com.example.campus360.model.GraphEdge
 import java.util.PriorityQueue
 
 object DirectionsDatabase {
-
     fun getShortestPath(startId: String, destId: String): List<String> {
         if (startId == destId) return listOf(startId)
 
@@ -53,7 +54,6 @@ object DirectionsDatabase {
             return emptyList()
         }
 
-        // Reconstruct path dest → start
         val path = mutableListOf<String>()
         var current: String? = destId
         while (current != null) {
@@ -63,67 +63,100 @@ object DirectionsDatabase {
         path.reverse()
         return path
     }
-
     fun getShortestRouteSteps(startId: String, destId: String): List<DirectionStep> {
         val path = getShortestPath(startId, destId)
         if (path.size < 2) return emptyList()
 
-        val steps = mutableListOf<DirectionStep>()
+        // Convert path → edges
+        val pathEdges: List<GraphEdge> = path.zipWithNext { from, to ->
+            GraphDatabase.getEdge(from, to)
+        }.filterNotNull()
 
-        for (i in 0 until path.size - 1) {
-            val fromId = path[i]
-            val toId = path[i + 1]
+        if (pathEdges.isEmpty()) return emptyList()
 
-            val edge = GraphDatabase.getEdge(fromId, toId) ?: continue
-            val fromNode = GraphDatabase.getNode(fromId)
-            val toNode = GraphDatabase.getNode(toId)
 
-            val instruction = buildInstruction(fromNodeId = fromId, toNodeId = toId, fromNode = fromNode, toNode = toNode)
-            val distanceText = if (edge.distance > 0) "${edge.distance}m" else "–"
+        val groups = mutableListOf<MutableList<GraphEdge>>()
+        var currentGroup = mutableListOf<GraphEdge>()
+        currentGroup.add(pathEdges.first())
 
-            steps += DirectionStep(
-                instruction = instruction,
-                distanceText = distanceText,
-                block = toNode?.block,
-                floor = toNode?.floor
-            )
+        for (i in 1 until pathEdges.size) {
+            val prev = pathEdges[i - 1]
+            val curr = pathEdges[i]
+
+            val prevToNode = GraphDatabase.getNode(prev.to)
+            val currToNode = GraphDatabase.getNode(curr.to)
+
+            val sameType = prev.type == curr.type
+            val sameFloor = prevToNode?.floor == currToNode?.floor
+            val sameBlock = prevToNode?.block == currToNode?.block
+
+            if (sameType && sameFloor && sameBlock) {
+                currentGroup.add(curr)
+            } else {
+                groups.add(currentGroup)
+                currentGroup = mutableListOf(curr)
+            }
         }
-
-        return steps
+        groups.add(currentGroup)
+        return groups.map { buildMergedStep(it) }
     }
 
-    private fun buildInstruction(
-        fromNodeId: String,
-        toNodeId: String,
-        fromNode: com.example.campus360.model.GraphNode?,
-        toNode: com.example.campus360.model.GraphNode?
-    ): String {
-        val fromName = prettyName(fromNodeId)
-        val toName = prettyName(toNodeId)
+    private fun buildMergedStep(edges: List<GraphEdge>): DirectionStep {
+        val first = edges.first()
+        val last = edges.last()
 
-        val fromFloor = fromNode?.floor
-        val toFloor = toNode?.floor
+        val fromNode = GraphDatabase.getNode(first.from)
+        val toNode = GraphDatabase.getNode(last.to)
 
-        return if (fromFloor != null && toFloor != null && fromFloor != toFloor) {
-            // Floor change
-            "From $fromName, move to floor $toFloor in block ${toNode?.block} and continue towards $toName."
-        } else if (fromNodeId.startsWith("START_")) {
-            "Start at $fromName and walk towards $toName."
-        } else {
-            "Walk from $fromName to $toName."
+        val totalDistance = edges.sumOf { it.distance }
+        val distanceText = if (totalDistance > 0) "${totalDistance}m" else "–"
+
+        val instruction = when (first.type) {
+            EdgeType.CORRIDOR -> {
+                // For corridor groups, avoid listing room ids
+                if (fromNode != null && toNode != null && fromNode.floor == toNode.floor) {
+                    "Continue along the corridor for $distanceText."
+                } else {
+                    "Continue straight for $distanceText."
+                }
+            }
+
+            EdgeType.STAIRS -> {
+                val toFloor = toNode?.floor
+                if (toFloor != null) "Go to floor $toFloor using the stairs."
+                else "Use the stairs."
+            }
+
+            EdgeType.ELEVATOR -> {
+                val toFloor = toNode?.floor
+                if (toFloor != null) "Take the elevator to floor $toFloor."
+                else "Take the elevator."
+            }
+
+            EdgeType.CONNECTOR -> {
+                "Proceed towards ${prettyName(last.to)}."
+            }
+
+            EdgeType.PATH -> {
+                "Walk down the path towards ${prettyName(last.to)}."
+            }
         }
+
+        return DirectionStep(
+            instruction = instruction,
+            distanceText = distanceText,
+            block = toNode?.block,
+            floor = toNode?.floor
+        )
     }
 
     private fun prettyName(nodeId: String): String =
         nodeDisplayNames[nodeId] ?: nodeId
 
-    // Human-readable labels for node ids (extend as you add nodes).
     private val nodeDisplayNames: Map<String, String> = mapOf(
-        "START_MAIN_ENTRANCE_J" to "Main Entrance (Building J)",
-        "START_LIBRARY_DESK"    to "Library information desk",
-        "START_CAFE"            to "Cafeteria area",
-        "J203"                  to "room J203",
-        "LIB_MAIN"              to "the library",
-        "CAFETERIA_MAIN"        to "the main cafeteria"
+        "START-J" to "Main Entrance (Building J)",
+        "ID"                    to "Information desk",
+        "CAFETERIA_MAIN"        to "Cafeteria area",
+        "LIB_MAIN"              to "the library"
     )
 }

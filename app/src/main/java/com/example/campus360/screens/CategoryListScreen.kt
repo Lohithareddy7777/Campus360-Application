@@ -31,7 +31,9 @@ fun CategoryListScreen(
                             painter = androidx.compose.ui.res.painterResource(
                                 id = com.example.campus360.R.drawable.ic_back
                             ),
-                            contentDescription = "Back"
+                            contentDescription = "Back",
+                            modifier = Modifier
+                                .size(30.dp)
                         )
                     }
                 }
