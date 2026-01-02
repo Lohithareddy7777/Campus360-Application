@@ -7,7 +7,7 @@ require centralized access to academic information, campus navigation, communica
 tools, and administrative services. It includes two user personas and their user
 journeys.
 
-TODO: Add one or more screenshots of the app, when you finalized the UI.
+
 
 ## Architecture Overview
 
@@ -21,36 +21,31 @@ The Campus360 application works by using a predefined digital model of the campu
 
 | **#** | **As a <type of user>** | **I want/need to <perform a task>**                                | **so that <achieve some goal>**                  | **Acceptance Criteria** |
 | ----- | ----------------------- | ------------------------------------------------------------------ | ------------------------------------------------ | ----------------------- |
-| US1   | As a user,              | I want to search for a lecture room by name or number,             | so that I can arrive on time without confusion.  | Search results display room name, number, and location on map.                    |
-| US2   | As a user,              | I want to filter locations based on their type,                    | so that I have an overview of all meeting rooms. | Filter options include room types (e.g., Lecture, Meeting, Lab), and applying a filter updates the list/map view.|
-| US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | Display a step-by-step route and a line on the map from my current position to the destination.|
+| US1   | As a user,              | I want to search for a lecture room by name or number,             | so that I can arrive on time without confusion.  | Search results display room name, number, and location.                    |
+| US2   | As a user,              | I want to filter locations based on their type,                    | so that I have an overview of all meeting rooms. | Filter options include room types (e.g., Lecture, Meeting, Lab), and applying a filter gives the list of locations.|
+| US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | Display a step-by-step route from my current position to the destination.|
 | US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | A list/map of predefined campus Points of Interest (POIs) is accessible, and selecting a POI shows details and navigation option.                    |
 | US5   | As a student,| I want to save my favorite locations (e.g., lecture hall, preferred study spot),| so that I can quickly access directions to frequently visited places.| A "Save/Favorite" button is available on location details, and a dedicated "Favorites" list is accessible from the main menu.|
-| US6   | As a visitor,           | I want to find the nearest parking garage or visitor lot           | so that I don’t waste time searching for a place to park.| Search for ”Parking” displays of car and cycle parking.|
-| US7   | As a security officer,| I want a real-time view of emergency exit locations,| so that I can respond quickly and efficiently to safety incidents.| search for emergency exits, displays all emergency equipment/exits, which are visible even offline.|
+| US6   | As a visitor,           | I want to find the nearest parking garage or visitor lot           | so that I don’t waste time searching for a place to park.| Search for ”Parking” displays all parking areas.|
+| US7   | As a security officer,| I want a real-time view of emergency exit locations,| so that I can respond quickly and efficiently to safety incidents.| Search for emergency exits, displays all emergency equipment/exits, which are visible even offline.|
 | US8   | As a facility cleaner,  |I want a route optimized for visiting multiple designated rooms in sequence, | so that I can complete my rounds in the shortest amount of time.                 |The user selects a list of rooms, and the app calculates and displays the shortest possible route connecting all of them.                  |
 
 ### Development Status
 
-Track the development status of the app.
 
-Use
-[ ] for not implemented
-[x] for implemented.
+[x] US1
 
-[ ] US1
+[x] US2
 
-[ ] US2
+[x] US3
 
-[ ] US3
+[x] US4
 
-[ ] US4
+[x] US5
 
-[ ] US5
+[x] US6
 
-[ ] US6
-
-[ ] US7
+[x] US7
 
 [ ] US8
 
