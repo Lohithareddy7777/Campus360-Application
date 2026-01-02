@@ -28,8 +28,8 @@ object LocationDatabase {
             category = "Block",
             type = LocationType.BLOCK,
             modes = listOf("Student", "Staff", "Guest"),
-            poiX = 88,
-            poiY = 252
+            poiX = 92,
+            poiY = 232
         ),
 
         LocationItemModel(
@@ -40,8 +40,8 @@ object LocationDatabase {
             category = "Block",
             type = LocationType.BLOCK,
             modes = listOf("Student", "Staff", "Guest"),
-            poiX = 146,
-            poiY = 346
+            poiX = 154,
+            poiY = 328
         ),
         LocationItemModel(
             id = "BLOCK_G",
@@ -52,7 +52,7 @@ object LocationDatabase {
             type = LocationType.BLOCK,
             modes = listOf("Student", "Staff", "Guest"),
             poiX = 202,
-            poiY = 418
+            poiY = 395
         ),
 
         LocationItemModel(
@@ -63,8 +63,8 @@ object LocationDatabase {
             category = "Block",
             type = LocationType.BLOCK,
             modes = listOf("Student", "Staff", "Guest"),
-            poiX = 303,
-            poiY = 528
+            poiX = 300,
+            poiY = 515
         ),
 
         LocationItemModel(
@@ -127,8 +127,8 @@ object LocationDatabase {
             category = "Sports",
             type = LocationType.LOCATION,
             modes = listOf("Student"),
-            poiX = 100,
-            poiY = 350
+            poiX = 45,
+            poiY = 300
         ),
 
 
@@ -603,8 +603,8 @@ object LocationDatabase {
             category = "Thesis Area",
             type = LocationType.LOCATION,
             modes = listOf("Student"),
-            poiX = 180,
-            poiY = 200
+            poiX = 290,
+            poiY = 405
         ),
 
         LocationItemModel(
@@ -965,7 +965,7 @@ object LocationDatabase {
 
 
     private val routes: Map<String, List<DirectionStep>> = mapOf(
-        "J203|START_MAIN_ENTRANCE_J" to listOf(
+        "J203|Start-J" to listOf(
             DirectionStep("Starting from Main Entrance - Building J", "0m", block = "J", floor = 0),
             DirectionStep("Walk straight down the corridor", "20m", block = "J", floor = 0),
             DirectionStep("Go up to the 2nd floor", "10m", block = "J", floor = 2),
