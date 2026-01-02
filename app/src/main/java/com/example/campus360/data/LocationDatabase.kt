@@ -351,7 +351,6 @@ object LocationDatabase {
             category = "Washroom"
         ),
 
-
         LocationItemModel(
             id = "SOG001",
             name = "Staff Office G001",

@@ -24,7 +24,7 @@ object IndoorMapDatabase {
             FloorPlan(blockId = "J", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.h3),
             FloorPlan(blockId = "J", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.h3),
             FloorPlan(blockId = "J", floorIndex = 2, label = "Floor 2", imageRes = R.drawable.h3),
-            ),
+        ),
         "D" to listOf(
             FloorPlan(blockId = "D", floorIndex = 0, label = "Floor 0", imageRes = R.drawable.h3),
             FloorPlan(blockId = "D", floorIndex = 1, label = "Floor 1", imageRes = R.drawable.g4)

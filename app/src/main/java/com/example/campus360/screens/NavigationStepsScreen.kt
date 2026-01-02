@@ -14,12 +14,14 @@ import com.example.campus360.R
 import com.example.campus360.data.IndoorMapDatabase
 import com.example.campus360.data.LocationDatabase
 import com.example.campus360.model.DirectionStep
+import com.example.campus360.model.LocationItemModel
 import com.example.campus360.navigation.DirectionItem
 import com.example.campus360.navigation.IndoorMap
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NavigationStepsScreen(
+    destination: LocationItemModel,
     destinationId: String,
     startId: String,
     onBack: () -> Unit,
@@ -52,7 +54,7 @@ fun NavigationStepsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Indoor Map\nTo: $destinationId") },
+                title = { Text("Map\nTo: ${destination.name}") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(

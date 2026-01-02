@@ -231,15 +231,17 @@ fun AppNavigation(
                     navArgument("startId") { type = NavType.StringType }
                 )
             ) { entry ->
-                val dest = entry.arguments?.getString("destId")!!
                 val start = entry.arguments?.getString("startId")!!
+                val destId = entry.arguments?.getString("destId")!!
+                val destination = LocationDatabase.locations.first { it.id == destId }
 
                 NavigationStepsScreen(
-                    destinationId = dest,
+                    destination = destination,
+                    destinationId = destId,
                     startId = start,
                     onBack = { navController.popBackStack() },
                     onDestinationReached = {
-                        navController.navigate("destination_reached/$dest") {
+                        navController.navigate("destination_reached/$destId") {
                             popUpTo("home") { inclusive = false }
                         }
                     }

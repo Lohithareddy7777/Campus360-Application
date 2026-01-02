@@ -27,7 +27,10 @@ object DirectionsDatabase {
         queue.add(startId to 0)
 
         while (queue.isNotEmpty()) {
-            val (current, currentDist) = queue.poll()
+            val entry = queue.poll() ?: continue
+            val current = entry.first
+            val currentDist = entry.second
+
             if (!visited.add(current)) continue
             if (current == destId) break
 
@@ -142,21 +145,22 @@ object DirectionsDatabase {
             }
         }
 
+        val isOutdoor = toNode?.block == "Outdoor"
+        val stepBlock = if (isOutdoor) null else toNode?.block
+        val stepFloor = if (isOutdoor) null else toNode?.floor
+
         return DirectionStep(
             instruction = instruction,
             distanceText = distanceText,
-            block = toNode?.block,
-            floor = toNode?.floor
+            block = stepBlock,
+            floor = stepFloor
         )
     }
 
-    private fun prettyName(nodeId: String): String =
-        nodeDisplayNames[nodeId] ?: nodeId
+    private fun prettyName(nodeId: String): String {
+        val loc = LocationDatabase.locations.firstOrNull { it.id == nodeId }
+        if (loc != null) return loc.name
 
-    private val nodeDisplayNames: Map<String, String> = mapOf(
-        "START-J" to "Main Entrance (Building J)",
-        "ID"                    to "Information desk",
-        "CAFETERIA_MAIN"        to "Cafeteria area",
-        "LIB_MAIN"              to "the library"
-    )
+        return nodeId
+    }
 }

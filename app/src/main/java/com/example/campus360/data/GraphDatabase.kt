@@ -118,10 +118,10 @@ object GraphDatabase {
         GraphNode(id = "D-G",    block = "G", floor = 1),
         GraphNode(id = "C-D",    block = "C", floor = 1),
 
-        GraphNode(id = "INDOOR_GROUND",    block = "", floor = 0),
-        GraphNode(id = "VOL_GROUND",    block = "", floor = 0),
-        GraphNode(id = "PA-1",    block = "", floor = 0),
-        GraphNode(id = "PA-2",    block = "", floor = 0),
+        GraphNode(id = "INDOOR_GROUND",    block = "Outdoor", floor = 0),
+        GraphNode(id = "VOL_GROUND",    block = "Outdoor", floor = 0),
+        GraphNode(id = "PA-1",    block = "Outdoor", floor = 0),
+        GraphNode(id = "PA-2",    block = "Outdoor", floor = 0)
     )
 
 
@@ -490,50 +490,50 @@ object GraphDatabase {
         GraphEdge(from = "Start-D",        to = "EMERGENCY_EXIT_D0", distance = 1, EdgeType.CONNECTOR),
         GraphEdge(from = "EMERGENCY_EXIT_D0",        to = "Start-D", distance = 1, EdgeType.CONNECTOR),
 
-        GraphEdge(from = "Start-A",        to = "Start-C", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-C",        to = "Start-A", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-A",        to = "Start-C", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-C",        to = "Start-A", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-A",        to = "Start-D", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-D",        to = "Start-A", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-A",        to = "Start-D", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-D",        to = "Start-A", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-A",        to = "Start-G", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-G",        to = "Start-A", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-A",        to = "Start-G", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-G",        to = "Start-A", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-A",        to = "Start-H", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-H",        to = "Start-A", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-A",        to = "Start-H", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-H",        to = "Start-A", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-A",        to = "Start-J", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-J",        to = "Start-A", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-A",        to = "Start-J", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-J",        to = "Start-A", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-C",        to = "Start-D", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-D",        to = "Start-C", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-C",        to = "Start-D", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-D",        to = "Start-C", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-C",        to = "Start-G", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-G",        to = "Start-C", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-C",        to = "Start-G", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-G",        to = "Start-C", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-C",        to = "Start-H", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-H",        to = "Start-C", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-C",        to = "Start-H", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-H",        to = "Start-C", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-C",        to = "Start-J", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-J",        to = "Start-C", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-C",        to = "Start-J", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-J",        to = "Start-C", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-D",        to = "Start-G", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-G",        to = "Start-D", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-D",        to = "Start-G", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-G",        to = "Start-D", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-D",        to = "Start-H", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-H",        to = "Start-D", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-D",        to = "Start-H", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-H",        to = "Start-D", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-D",        to = "Start-J", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-J",        to = "Start-D", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-D",        to = "Start-J", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-J",        to = "Start-D", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-G",        to = "Start-H", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-H",        to = "Start-G", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-G",        to = "Start-H", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-H",        to = "Start-G", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-G",        to = "Start-J", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-J",        to = "Start-G", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-G",        to = "Start-J", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-J",        to = "Start-G", distance = 5, EdgeType.PATH),
 
-        GraphEdge(from = "Start-H",        to = "Start-J", distance = 15, EdgeType.PATH),
-        GraphEdge(from = "Start-J",        to = "Start-H", distance = 15, EdgeType.PATH),
+        GraphEdge(from = "Start-H",        to = "Start-J", distance = 5, EdgeType.PATH),
+        GraphEdge(from = "Start-J",        to = "Start-H", distance = 5, EdgeType.PATH),
 
         GraphEdge(from = "Start-A",        to = "PA-1", distance = 5, EdgeType.PATH),
         GraphEdge(from = "PA-1",        to = "Start-A", distance = 5, EdgeType.PATH),
