@@ -1,11 +1,11 @@
 package com.example.campus360
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.example.campus360.data.CurrentLocationManager
@@ -18,13 +18,47 @@ import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
 
-    companion object {
-        const val REQ_SCAN_QR = 200
-    }
+    // Holds the latest scanned start node ID
+    private val scannedStartIdState = mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // -------- REGISTER RESULT LISTENER (Recommended API) --------
+        val qrLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == RESULT_OK) {
+                val nodeId = result.data
+                    ?.getStringExtra(QRScannerActivity.EXTRA_QR_RESULT)
+                    ?.trim()
+
+                if (nodeId.isNullOrBlank()) return@registerForActivityResult
+
+                if (!LocationValidator.isValidGraphNode(nodeId)) {
+                    Toast.makeText(
+                        this,
+                        "Invalid QR (unknown node): $nodeId",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    return@registerForActivityResult
+                }
+
+                // Store globally
+                CurrentLocationManager.set(nodeId)
+
+                // Trigger compose navigation
+                scannedStartIdState.value = nodeId
+
+                Toast.makeText(
+                    this,
+                    "Current location set: $nodeId",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        // ----------------- COMPOSE UI -----------------
         setContent {
             Campus360Theme {
                 var showSplash by rememberSaveable { mutableStateOf(true) }
@@ -63,34 +97,24 @@ class MainActivity : ComponentActivity() {
                                     if (favouriteIds.contains(id)) favouriteIds - id
                                     else favouriteIds + id
                             },
-                            // ✅ NEW: pass a QR launcher callback down to navigation/screens
+
+                            // PASS SCANNED START NODE
+                            scannedStartId = scannedStartIdState.value,
+
+                            onConsumedScannedStartId = {
+                                scannedStartIdState.value = null
+                            },
+
+                            // OPEN SCANNER
                             onLaunchQrScanner = {
-                                startActivityForResult(
-                                    Intent(this, QRScannerActivity::class.java),
-                                    REQ_SCAN_QR
+                                qrLauncher.launch(
+                                    Intent(this, QRScannerActivity::class.java)
                                 )
                             }
                         )
                     }
                 }
             }
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        if (requestCode == REQ_SCAN_QR && resultCode == Activity.RESULT_OK) {
-            val nodeId = data?.getStringExtra(QRScannerActivity.EXTRA_QR_RESULT)?.trim()
-            if (nodeId.isNullOrBlank()) return
-
-            if (!LocationValidator.isValidGraphNode(nodeId)) {
-                Toast.makeText(this, "Invalid QR (unknown node): $nodeId", Toast.LENGTH_LONG).show()
-                return
-            }
-
-            CurrentLocationManager.set(nodeId)
-            Toast.makeText(this, "Current location set: $nodeId", Toast.LENGTH_SHORT).show()
         }
     }
 }

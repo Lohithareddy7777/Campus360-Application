@@ -13,14 +13,15 @@ import com.example.campus360.data.LocationDatabase
 import com.example.campus360.model.FavouriteItem
 import com.example.campus360.screens.*
 
-
 @Composable
 fun AppNavigation(
     mode: String,
     onModeChange: (String) -> Unit,
     favouriteIds: List<String>,
     onToggleFavourite: (String) -> Unit,
-    onLaunchQrScanner: () -> Unit 
+    scannedStartId: String?,                  
+    onConsumedScannedStartId: () -> Unit,    
+    onLaunchQrScanner: () -> Unit
 ) {
     val navController = rememberNavController()
 
@@ -183,28 +184,42 @@ fun AppNavigation(
 
             // ---------------- FIND LOCATION ----------------
             // ---------------- FIND LOCATION ----------------
-            composable(
-                "find_location/{destId}",
-                arguments = listOf(navArgument("destId") { type = NavType.StringType })
-            ) { entry ->
-                val destId = entry.arguments?.getString("destId")!!
-                val dest = LocationDatabase.locations.first { it.id == destId }
+            // ---------------- FIND LOCATION ----------------
+composable(
+    "find_location/{destId}",
+    arguments = listOf(navArgument("destId") { type = NavType.StringType })
+) { entry ->
+    val destId = entry.arguments?.getString("destId")!!
+    val dest = LocationDatabase.locations.first { it.id == destId }
 
-                FindLocationScreen(
-                    destination = dest,
-                    onBack = { navController.popBackStack() },
+    // ✅ Listen for new scanned start IDs while on this screen
+    val startFromQr = scannedStartId
 
-                    // Launch QR scanner
-                    onScanQr = {
-                        onLaunchQrScanner()
-                    },
+    LaunchedEffect(startFromQr) {
+        if (startFromQr != null) {
+            // Clear so we don't re-trigger
+            onConsumedScannedStartId()
 
-                    // Manual start selection
-                    onSelectManual = {
-                        navController.navigate("select_manual/$destId")
-                    }
-                )
-            }
+            // Navigate to step-by-step navigation
+            navController.navigate("navigation_steps/$destId/$startFromQr")
+        }
+    }
+
+    FindLocationScreen(
+        destination = dest,
+        onBack = { navController.popBackStack() },
+
+        // Launch QR scanner
+        onScanQr = {
+            onLaunchQrScanner()
+        },
+
+        // Manual start selection
+        onSelectManual = {
+            navController.navigate("select_manual/$destId")
+        }
+    )
+}
 
             // ---------------- SELECT MANUAL ----------------
             composable(

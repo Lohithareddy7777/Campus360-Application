@@ -9,14 +9,14 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
-import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
-import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.common.InputImage
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -56,8 +56,10 @@ class QRScannerActivity : ComponentActivity() {
         setContentView(previewView)
 
         val hasPermission =
-            ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
-                    PackageManager.PERMISSION_GRANTED
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
 
         if (hasPermission) {
             startCamera()
@@ -66,25 +68,22 @@ class QRScannerActivity : ComponentActivity() {
         }
     }
 
-    // ---------------- CAMERA + QR ----------------
-    @OptIn(ExperimentalGetImage::class)
+    // ---------------- CAMERA + ANALYZER ----------------
     private fun startCamera() {
-
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
 
         cameraProviderFuture.addListener({
-
             val cameraProvider = cameraProviderFuture.get()
 
-            val preview = Preview.Builder().build()
-            preview.setSurfaceProvider(previewView.surfaceProvider)
+            val preview = Preview.Builder().build().also {
+                it.setSurfaceProvider(previewView.surfaceProvider)
+            }
 
             val options = BarcodeScannerOptions.Builder()
                 .setBarcodeFormats(
                     com.google.mlkit.vision.barcode.common.Barcode.FORMAT_QR_CODE
                 )
                 .build()
-
             val scanner = BarcodeScanning.getClient(options)
 
             val imageAnalysis = ImageAnalysis.Builder()
@@ -92,34 +91,7 @@ class QRScannerActivity : ComponentActivity() {
                 .build()
 
             imageAnalysis.setAnalyzer(cameraExecutor) { imageProxy ->
-                val mediaImage = imageProxy.image
-
-                if (mediaImage != null && scannedOnce.compareAndSet(false, true)) {
-
-                    val image = InputImage.fromMediaImage(
-                        mediaImage,
-                        imageProxy.imageInfo.rotationDegrees
-                    )
-
-                    scanner.process(image)
-                        .addOnSuccessListener { barcodes ->
-                            val value = barcodes.firstOrNull()?.rawValue
-                            if (!value.isNullOrBlank()) {
-                                returnResult(value)
-                            } else {
-                                scannedOnce.set(false)
-                            }
-                        }
-                        .addOnFailureListener {
-                            scannedOnce.set(false)
-                        }
-                        .addOnCompleteListener {
-                            imageProxy.close()
-                        }
-
-                } else {
-                    imageProxy.close()
-                }
+                processImage(scanner, imageProxy)
             }
 
             cameraProvider.unbindAll()
@@ -129,14 +101,45 @@ class QRScannerActivity : ComponentActivity() {
                 preview,
                 imageAnalysis
             )
-
         }, ContextCompat.getMainExecutor(this))
+    }
+
+    private fun processImage(
+        scanner: com.google.mlkit.vision.barcode.BarcodeScanner,
+        imageProxy: ImageProxy
+    ) {
+        val mediaImage = imageProxy.image
+
+        if (mediaImage != null && scannedOnce.compareAndSet(false, true)) {
+            val image = InputImage.fromMediaImage(
+                mediaImage,
+                imageProxy.imageInfo.rotationDegrees
+            )
+
+            scanner.process(image)
+                .addOnSuccessListener { barcodes ->
+                    val value = barcodes.firstOrNull()?.rawValue
+                    if (!value.isNullOrBlank()) {
+                        returnResult(value)
+                    } else {
+                        scannedOnce.set(false)
+                    }
+                }
+                .addOnFailureListener {
+                    scannedOnce.set(false)
+                }
+                .addOnCompleteListener {
+                    imageProxy.close()
+                }
+        } else {
+            imageProxy.close()
+        }
     }
 
     // ---------------- RETURN RESULT ----------------
     private fun returnResult(rawValue: String) {
-
-        val nodeId = rawValue.trim().uppercase()
+        // IMPORTANT: keep nodeId EXACTLY as encoded in QR
+        val nodeId = rawValue.trim()
 
         val resultIntent = Intent().apply {
             putExtra(EXTRA_QR_RESULT, nodeId)
