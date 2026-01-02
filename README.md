@@ -28,7 +28,7 @@ The Campus360 application works by using a predefined digital model of the campu
 | US5   | As a student,| I want to save my favorite locations (e.g., lecture hall, preferred study spot),| so that I can quickly access directions to frequently visited places.| A "Save/Favorite" button is available on location details, and a dedicated "Favorites" list is accessible from the main menu.|
 | US6   | As a visitor,           | I want to find the nearest parking garage or visitor lot           | so that I don’t waste time searching for a place to park.| Search for ”Parking” displays all parking areas.|
 | US7   | As a security officer,| I want a real-time view of emergency exit locations,| so that I can respond quickly and efficiently to safety incidents.| Search for emergency exits, displays all emergency equipment/exits, which are visible even offline.|
-| US8   | As a facility cleaner,  |I want a route optimized for visiting multiple designated rooms in sequence, | so that I can complete my rounds in the shortest amount of time.                 |The user selects a list of rooms, and the app calculates and displays the shortest possible route connecting all of them.                  |
+| US8   | As a facility cleaner,  |I want a route optimized for visiting any rooms, | so that I can complete my rounds in the shortest amount of time.                 |The user selects a room, and the app calculates and displays the shortest possible route.                  |
 
 ### Development Status
 
@@ -47,7 +47,7 @@ The Campus360 application works by using a predefined digital model of the campu
 
 [x] US7
 
-[ ] US8
+[x] US8
 
 ## How to Use
 
