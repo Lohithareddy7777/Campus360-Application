@@ -17,14 +17,10 @@ import com.example.campus360.ui.theme.Campus360Theme
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
-
-    // Holds the latest scanned start node ID
     private val scannedStartIdState = mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // -------- REGISTER RESULT LISTENER (Recommended API) --------
         val qrLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
@@ -44,10 +40,7 @@ class MainActivity : ComponentActivity() {
                     return@registerForActivityResult
                 }
 
-                // Store globally
                 CurrentLocationManager.set(nodeId)
-
-                // Trigger compose navigation
                 scannedStartIdState.value = nodeId
 
                 Toast.makeText(
@@ -98,14 +91,14 @@ class MainActivity : ComponentActivity() {
                                     else favouriteIds + id
                             },
 
-                            // PASS SCANNED START NODE
+                        
                             scannedStartId = scannedStartIdState.value,
 
                             onConsumedScannedStartId = {
                                 scannedStartIdState.value = null
                             },
 
-                            // OPEN SCANNER
+                            
                             onLaunchQrScanner = {
                                 qrLauncher.launch(
                                     Intent(this, QRScannerActivity::class.java)
