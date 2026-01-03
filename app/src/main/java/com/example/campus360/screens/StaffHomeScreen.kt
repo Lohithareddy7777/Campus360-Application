@@ -68,7 +68,7 @@ fun StaffHomeScreen(
                     ) {
                         FeatureCard(
                             title = "Staff Rooms",
-                            subtitle = "Find proffesors",
+                            subtitle = "Find professors",
                             icon = R.drawable.ic_staffroom,
                             bgColor = Color(0xFF006FEE)
                         ) { onOpenCategory("Staff Office") }
