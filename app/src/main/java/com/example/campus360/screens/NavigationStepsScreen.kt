@@ -28,36 +28,50 @@ fun NavigationStepsScreen(
     onBack: () -> Unit,
     onDestinationReached: () -> Unit
 ) {
-    val steps: List<DirectionStep> =
-        if (extraStopIds.isEmpty()) {
-            LocationDatabase.getRoute(destinationId, startId)
-        } else {
-            val orderedDestIds = extraStopIds + destinationId
-            LocationDatabase.getMultiStopRoute(startId, orderedDestIds)
-        }
-    var currentStepIndex by rememberSaveable { mutableStateOf(0) }
-    val currentStep: DirectionStep? = steps.getOrNull(currentStepIndex)
 
-    val currentBlock: String? = currentStep?.block
-    val currentFloor: Int? = currentStep?.floor
-    val visibleSteps: List<DirectionStep> = remember(currentStepIndex, steps) {
-        if (steps.isEmpty()) {
-            emptyList()
-        } else if (currentBlock == null || currentFloor == null) {
-            steps.drop(currentStepIndex)
-        } else {
-            val remaining = steps.drop(currentStepIndex)
-            val sameFloorSteps = remaining.takeWhile {
-                it.block == currentBlock && it.floor == currentFloor
-            }
-            if (sameFloorSteps.isNotEmpty()) sameFloorSteps else remaining
+    // --- Build route safely ---
+    val steps: List<DirectionStep> =
+        if (extraStopIds.isEmpty())
+            LocationDatabase.getRoute(destinationId, startId)
+        else {
+            val ordered = extraStopIds + destinationId
+            LocationDatabase.getMultiStopRoute(startId, ordered)
         }
+
+    var currentStepIndex by rememberSaveable { mutableStateOf(0) }
+    val currentStep = steps.getOrNull(currentStepIndex)
+
+    val currentBlock = currentStep?.block
+    val currentFloor = currentStep?.floor
+
+    // --- Visible steps for this section ---
+    val visibleSteps by remember(currentStepIndex, steps) {
+        mutableStateOf(
+            when {
+                steps.isEmpty() -> emptyList()
+                currentBlock == null || currentFloor == null -> steps.drop(currentStepIndex)
+                else -> {
+                    val remaining = steps.drop(currentStepIndex)
+                    val sameFloor = remaining.takeWhile {
+                        it.block == currentBlock && it.floor == currentFloor
+                    }
+                    if (sameFloor.isNotEmpty()) sameFloor else remaining
+                }
+            }
+        )
     }
-    val mapImageRes: Int = if (currentBlock != null && currentFloor != null) {
-        IndoorMapDatabase.getImageRes(currentBlock, currentFloor)
-    } else {
-        R.drawable.campus_main_map
+
+    // --- SAFE MAP LOADING ---
+    val mapImageRes: Int = try {
+        if (currentBlock != null && currentFloor != null)
+            IndoorMapDatabase.getImageRes(currentBlock, currentFloor)
+        else
+            IndoorMapDatabase.getImageRes("A", 0) // guaranteed to exist
+    } catch (e: Exception) {
+        R.drawable.campus_main_map // last-resort fallback
     }
+
+    val hasNoRoute = steps.isEmpty()
 
     Scaffold(
         topBar = {
@@ -73,19 +87,19 @@ fun NavigationStepsScreen(
                     }
                 },
                 actions = {
-                    TextButton(onClick = onBack) {
-                        Text("Cancel")
-                    }
+                    TextButton(onClick = onBack) { Text("Cancel") }
                 }
             )
         }
     ) { padding ->
 
         Column(
-            Modifier
+            modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
         ) {
+
+            // --- Map card ---
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -104,28 +118,34 @@ fun NavigationStepsScreen(
                 style = MaterialTheme.typography.titleMedium
             )
 
-            Spacer(Modifier.height(8.dp))
-            LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 16.dp)
-            ) {
-                items(visibleSteps) { step ->
-                    DirectionItem(step)
-                    HorizontalDivider()
+            if (hasNoRoute) {
+                Text(
+                    text = "No route is available between the selected locations.",
+                    color = Color.Red,
+                    modifier = Modifier.padding(16.dp)
+                )
+                Spacer(Modifier.weight(1f))
+            } else {
+                Spacer(Modifier.height(8.dp))
+                LazyColumn(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 16.dp)
+                ) {
+                    items(visibleSteps) { step ->
+                        DirectionItem(step)
+                        HorizontalDivider()
+                    }
                 }
             }
+
             Button(
                 onClick = {
-                    if (steps.isEmpty()) {
-                        onDestinationReached()
-                    } else {
-                        val nextIndex = currentStepIndex + visibleSteps.size
-                        if (nextIndex < steps.size) {
-                            currentStepIndex = nextIndex
-                        } else {
-                            onDestinationReached()
-                        }
+                    if (hasNoRoute) onBack()
+                    else {
+                        val next = currentStepIndex + visibleSteps.size
+                        if (next < steps.size) currentStepIndex = next
+                        else onDestinationReached()
                     }
                 },
                 modifier = Modifier
@@ -134,9 +154,13 @@ fun NavigationStepsScreen(
                     .height(55.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2979FF))
             ) {
-                val isLastSegment = steps.isNotEmpty() &&
-                        currentStepIndex + visibleSteps.size >= steps.size
-                Text(if (isLastSegment) "Destination Reached" else "Next")
+                val label =
+                    if (hasNoRoute) "Back"
+                    else if (currentStepIndex + visibleSteps.size >= steps.size)
+                        "Destination Reached"
+                    else "Next"
+
+                Text(label)
             }
         }
     }

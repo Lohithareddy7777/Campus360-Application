@@ -70,14 +70,14 @@ fun GuestHomeScreen(
                     ) {
                         FeatureCard(
                             title = "Reception",
-                            subtitle = "Explore play areas",
+                            subtitle = "Get help around the campus",
                             icon = R.drawable.ic_reception,
                             bgColor = Color(0xFF006FEE)
                         ) { onOpenCategory("Reception") }
 
                         FeatureCard(
                             title = "Wifi",
-                            subtitle = "Find out what's new",
+                            subtitle = "Connect to BTH",
                             icon = R.drawable.ic_wifi,
                             bgColor = Color(0xFF00C951)
                         ) { onOpenWifi() }
@@ -89,7 +89,7 @@ fun GuestHomeScreen(
                     ) {
                         FeatureCard(
                             title = "About Campus",
-                            subtitle = "Track your classrooms",
+                            subtitle = "Know your university",
                             icon = R.drawable.ic_meetingroom,
                             bgColor = Color(0xFFF0B100)
                         ) { onOpenAboutCampus() }

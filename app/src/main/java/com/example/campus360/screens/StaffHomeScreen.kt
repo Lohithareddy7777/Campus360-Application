@@ -68,7 +68,7 @@ fun StaffHomeScreen(
                     ) {
                         FeatureCard(
                             title = "Staff Rooms",
-                            subtitle = "Find your proffesors",
+                            subtitle = "Find proffesors",
                             icon = R.drawable.ic_staffroom,
                             bgColor = Color(0xFF006FEE)
                         ) { onOpenCategory("Staff Office") }
@@ -87,14 +87,14 @@ fun StaffHomeScreen(
                     ) {
                         FeatureCard(
                             title = "Meeting Rooms",
-                            subtitle = "Track your classrooms",
+                            subtitle = "Track Meeting Rooms",
                             icon = R.drawable.ic_meetingroom,
                             bgColor = Color(0xFFF0B100)
                         ) { onOpenCategory("Meeting Room") }
 
                         FeatureCard(
                             title = "Parking",
-                            subtitle = "Expand your knowledge",
+                            subtitle = "Find Parking Spots",
                             icon = R.drawable.ic_parking,
                             bgColor = Color(0xFFFB2C36)
                         ) { onOpenCategory("Parking") }
