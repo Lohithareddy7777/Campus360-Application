@@ -196,18 +196,16 @@ fun AppNavigation(
                 val destId = entry.arguments?.getString("destId")!!
                 val dest = LocationDatabase.locations.first { it.id == destId }
 
-                // Stops currently selected for this route
                 val currentStops = multiStops
                 val stopLocations = currentStops.mapNotNull { stopId ->
                     LocationDatabase.locations.find { it.id == stopId }
                 }
 
-                // Listen for new scanned start IDs while on this screen
                 val startFromQr = scannedStartId
 
                 LaunchedEffect(startFromQr) {
                     if (startFromQr != null) {
-                        // Clear so we don't re-trigger
+                    
                         onConsumedScannedStartId()
 
                         val stopsParam =
