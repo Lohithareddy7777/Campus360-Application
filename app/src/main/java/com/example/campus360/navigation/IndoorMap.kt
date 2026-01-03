@@ -37,15 +37,12 @@ fun IndoorMap(
                 scaleY = scale
             }
     ) {
-        // Base campus map image
         Image(
             painter = painterResource(id = imageRes),
             contentDescription = "Map",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit
         )
-
-        // Anything passed from the screen (POI icons, markers, etc.)
         content()
     }
 }

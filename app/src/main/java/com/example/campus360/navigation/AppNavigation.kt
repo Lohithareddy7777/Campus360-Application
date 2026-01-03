@@ -73,7 +73,7 @@ fun AppNavigation(
             modifier = Modifier.padding(innerPadding)
         ) {
 
-            // ---------------- HOME ----------------
+            // HOME
             composable("home") {
                 when (mode) {
                     "Student" -> StudentHomeScreen(
@@ -105,7 +105,7 @@ fun AppNavigation(
                 }
             }
 
-            // ---------------- MAP ----------------
+            // MAP
             composable("map") {
                 CampusMapScreen(
                     mode = mode,
@@ -145,7 +145,7 @@ fun AppNavigation(
             }
 
 
-            // ---------------- FAVOURITES ----------------
+            // FAVOURITES
             composable("favourites") {
                 FavouriteScreen(
                     favourites = favourites,
@@ -155,7 +155,7 @@ fun AppNavigation(
                 )
             }
 
-            // ---------------- SEARCH ----------------
+            // SEARCH
             composable("search") {
                 SearchScreen(
                     mode = mode,
@@ -166,7 +166,7 @@ fun AppNavigation(
                 )
             }
 
-            // ---------------- DETAILS ----------------
+            //  DETAILS
             composable(
                 "details/{locId}",
                 arguments = listOf(navArgument("locId") { type = NavType.StringType })
@@ -195,16 +195,16 @@ fun AppNavigation(
             }
 
 
-            // ---------------- ABOUT CAMPUS ----------------
+            // ABOUT CAMPUS
             composable("about_campus") { AboutCampusScreen(onBack = { navController.popBackStack() }) }
 
-            // ---------------- WIFI ----------------
+            //  WIFI
             composable("wifi") { WifiScreen(onBack = { navController.popBackStack() }) }
 
             composable("events") { EventsScreen(onBack = { navController.popBackStack() }) }
 
 
-            // ---------------- FIND LOCATION ----------------
+            // FIND LOCATION
             composable(
                 "find_location/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -218,18 +218,14 @@ fun AppNavigation(
                         onBack = { navController.popBackStack() }
                     )
                 } else {
-                    // Stops currently selected for this route
                     val currentStops = multiStops
                     val stopLocations = currentStops.mapNotNull { stopId ->
                         LocationDatabase.getById(stopId)
                     }
-
-                    // Listen for new scanned start IDs while on this screen
                     val startFromQr = scannedStartId
 
                     LaunchedEffect(startFromQr) {
                         if (startFromQr != null) {
-                            // Clear so we don't re-trigger
                             onConsumedScannedStartId()
 
                             val stopsParam =
@@ -256,7 +252,7 @@ fun AppNavigation(
                 }
             }
 
-            // ---------------- ADD STOP (SEARCH) ----------------
+            // ADD STOP
             composable(
                 "search_add_stop/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -288,7 +284,7 @@ fun AppNavigation(
 
 
 
-            // ---------------- SELECT MANUAL ----------------
+            // SELECT MANUAL
             composable(
                 "select_manual/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -316,7 +312,7 @@ fun AppNavigation(
             }
 
 
-            // ---------------- NAVIGATION STEPS ----------------
+            // NAVIGATION STEPS
             composable(
                 "navigation_steps/{destId}/{startId}/{stops}",
                 arguments = listOf(
@@ -357,7 +353,7 @@ fun AppNavigation(
 
 
 
-            // ---------------- DESTINATION REACHED ----------------
+            // DESTINATION REACHED
             composable(
                 "destination_reached/{destId}",
                 arguments = listOf(navArgument("destId") { type = NavType.StringType })
@@ -387,7 +383,7 @@ fun AppNavigation(
             }
 
 
-            // ---------------- CATEGORY LIST ----------------
+            // CATEGORY LIST
             composable(
                 "category/{category}",
                 arguments = listOf(navArgument("category") { type = NavType.StringType })

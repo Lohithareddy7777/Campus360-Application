@@ -2,6 +2,8 @@ package com.example.campus360.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,7 +28,6 @@ fun FindLocationScreen(
     onAddStop: () -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
-        // Gradient header background
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -41,8 +42,9 @@ fun FindLocationScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 140.dp)   // push content under header
+                .padding(top = 140.dp)
                 .padding(16.dp)
+                .verticalScroll(rememberScrollState())
         ) {
 
             Spacer(modifier = Modifier.height(60.dp))

@@ -19,7 +19,6 @@ object DirectionsDatabase {
         val visited = mutableSetOf<String>()
         val queue = PriorityQueue<Pair<String, Int>>(compareBy { it.second })
 
-        // Initialize distances
         for (id in allNodeIds) {
             dist[id] = if (id == startId) 0 else Int.MAX_VALUE
             prev[id] = null
@@ -164,7 +163,6 @@ object DirectionsDatabase {
 
         val instruction = when (first.type) {
             EdgeType.CORRIDOR -> {
-                // For corridor groups, avoid listing room ids
                 if (fromNode != null && toNode != null && fromNode.floor == toNode.floor) {
                     "Continue along the corridor for $distanceText."
                 } else {
@@ -235,5 +233,4 @@ object DirectionsDatabase {
         }
         return perms
     }
-
 }

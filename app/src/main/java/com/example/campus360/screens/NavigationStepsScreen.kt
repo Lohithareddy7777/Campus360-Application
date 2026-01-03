@@ -29,7 +29,6 @@ fun NavigationStepsScreen(
     onDestinationReached: () -> Unit
 ) {
 
-    // --- Build route safely ---
     val steps: List<DirectionStep> =
         if (extraStopIds.isEmpty())
             LocationDatabase.getRoute(destinationId, startId)
@@ -44,7 +43,6 @@ fun NavigationStepsScreen(
     val currentBlock = currentStep?.block
     val currentFloor = currentStep?.floor
 
-    // --- Visible steps for this section ---
     val visibleSteps by remember(currentStepIndex, steps) {
         mutableStateOf(
             when {
@@ -61,14 +59,13 @@ fun NavigationStepsScreen(
         )
     }
 
-    // --- SAFE MAP LOADING ---
     val mapImageRes: Int = try {
         if (currentBlock != null && currentFloor != null)
             IndoorMapDatabase.getImageRes(currentBlock, currentFloor)
         else
-            IndoorMapDatabase.getImageRes("A", 0) // guaranteed to exist
+            IndoorMapDatabase.getImageRes("A", 0)
     } catch (e: Exception) {
-        R.drawable.campus_main_map // last-resort fallback
+        R.drawable.campus_main_map
     }
 
     val hasNoRoute = steps.isEmpty()
@@ -99,7 +96,6 @@ fun NavigationStepsScreen(
                 .padding(padding)
         ) {
 
-            // --- Map card ---
             Card(
                 modifier = Modifier
                     .fillMaxWidth()

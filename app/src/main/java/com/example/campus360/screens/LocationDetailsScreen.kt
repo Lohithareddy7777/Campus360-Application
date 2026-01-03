@@ -3,6 +3,8 @@ package com.example.campus360.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -27,7 +29,9 @@ fun LocationDetailsScreen(
     BackHandler { onBack() }
 
     Column(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
     ) {
 
         Box(
@@ -89,7 +93,6 @@ fun LocationDetailsScreen(
             }
         }
 
-        // CONTENT
         Column(
             modifier = Modifier
                 .fillMaxWidth()

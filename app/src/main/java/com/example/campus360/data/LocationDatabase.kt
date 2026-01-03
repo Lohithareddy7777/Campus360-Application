@@ -991,8 +991,6 @@ object LocationDatabase {
             floor = "Ground Floor"
         ),
     )
-
-
     private val routes: Map<String, List<DirectionStep>> = mapOf(
         "J203|Start-J" to listOf(
             DirectionStep("Starting from Main Entrance - Building J", "0m", block = "J", floor = 0),
@@ -1014,15 +1012,6 @@ object LocationDatabase {
 
         return listOf(DirectionStep("Walk to your destination", "–"))
     }
-
-    /**
-     * Multi-stop routing:
-     *  - startId: graph node where the user starts
-     *  - destIdsInAnyOrder: list of location/node ids the user wants to visit
-     *
-     * We try all permutations of destIdsInAnyOrder and pick the one with the
-     * lowest total graph distance, using existing DirectionsDatabase / GraphDatabase.
-     */
     fun getMultiStopRoute(
         startId: String,
         destIdsInAnyOrder: List<String>
@@ -1069,9 +1058,6 @@ object LocationDatabase {
         }
         return allSteps
     }
-
-    // Helpers used only for multi-stop routing
-
     private fun pathDistance(path: List<String>): Int {
         if (path.size < 2) return 0
         var sum = 0
@@ -1081,7 +1067,6 @@ object LocationDatabase {
         }
         return sum
     }
-
     private fun <T> List<T>.permutations(): List<List<T>> {
         if (size <= 1) return listOf(this)
 
@@ -1098,17 +1083,12 @@ object LocationDatabase {
         }
         return result
     }
-
-
     fun getCampusPoisForMode(mode: String): List<LocationItemModel> {
         return locations.filter { it.poiX != null && it.poiY != null && it.modes.contains(mode) }
     }
-
-
     fun getByCategory(category: String): List<LocationItemModel> {
         return locations.filter { it.category == category }
     }
-
     fun getById(id: String): LocationItemModel? {
         return locations.find { it.id == id }
     }

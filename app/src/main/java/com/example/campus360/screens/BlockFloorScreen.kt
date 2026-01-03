@@ -19,7 +19,6 @@ fun BlockFloorScreen(
     onFloorChange: (Int) -> Unit,
     onBack: () -> Unit
 ) {
-    // Floors available for this block
     val floorsForBlock = IndoorMapDatabase.getFloorsForBlock(blockName)
     val currentFloorPlan = floorsForBlock.firstOrNull { it.floorIndex == selectedFloor }
         ?: floorsForBlock.first()

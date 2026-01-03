@@ -6,9 +6,4 @@ object CurrentLocationManager {
     fun set(nodeId: String) {
         currentNodeId = nodeId
     }
-
-    fun getOrNull(): String? = currentNodeId
-
-    fun require(): String =
-        currentNodeId ?: error("Current location not set. Please scan a QR code.")
 }

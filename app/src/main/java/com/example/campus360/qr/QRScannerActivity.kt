@@ -32,7 +32,7 @@ class QRScannerActivity : ComponentActivity() {
     private val cameraExecutor = Executors.newSingleThreadExecutor()
     private val scannedOnce = AtomicBoolean(false)
 
-    // ---------------- PERMISSION ----------------
+    // PERMISSION
     private val permissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) {
@@ -48,7 +48,7 @@ class QRScannerActivity : ComponentActivity() {
             }
         }
 
-    // ---------------- LIFECYCLE ----------------
+    // LIFECYCLE
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -68,7 +68,7 @@ class QRScannerActivity : ComponentActivity() {
         }
     }
 
-    // ---------------- CAMERA + ANALYZER ----------------
+    // CAMERA & ANALYZER
     private fun startCamera() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
 
@@ -136,9 +136,8 @@ class QRScannerActivity : ComponentActivity() {
         }
     }
 
-    // ---------------- RETURN RESULT ----------------
+    // RETURN RESULT
     private fun returnResult(rawValue: String) {
-        // IMPORTANT: keep nodeId EXACTLY as encoded in QR
         val nodeId = rawValue.trim()
 
         val resultIntent = Intent().apply {
@@ -149,7 +148,6 @@ class QRScannerActivity : ComponentActivity() {
         setResult(Activity.RESULT_OK, resultIntent)
         finish()
     }
-
     override fun onDestroy() {
         super.onDestroy()
         cameraExecutor.shutdown()
