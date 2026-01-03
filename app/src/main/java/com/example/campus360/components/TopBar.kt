@@ -60,7 +60,7 @@ fun TopBar(
             modifier = Modifier
                 .background(Color.White, RoundedCornerShape(16.dp))
                 .width(160.dp),
-            offset = DpOffset(275.dp, 5.dp)   // adjust if needed for your device
+            offset = DpOffset(275.dp, 5.dp)   
         ) {
             otherModes.forEach { option ->
                 DropdownMenuItem(
