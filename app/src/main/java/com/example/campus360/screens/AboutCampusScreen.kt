@@ -45,7 +45,7 @@ fun AboutCampusScreen(
 
             
             Image(
-                painter = painterResource(id = R.drawable.campus_main_map), // replace with campus image
+                painter = painterResource(id = R.drawable.campusimg), // replace with campus image
                 contentDescription = "Campus Image",
                 modifier = Modifier
                     .fillMaxWidth()

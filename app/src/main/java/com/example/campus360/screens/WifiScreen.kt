@@ -44,7 +44,7 @@ fun WifiScreen(
 
             
             Image(
-                painter = painterResource(id = R.drawable.campus_main_map),
+                painter = painterResource(id = R.drawable.wifi),
                 contentDescription = "WiFi Banner",
                 modifier = Modifier
                     .fillMaxWidth()
