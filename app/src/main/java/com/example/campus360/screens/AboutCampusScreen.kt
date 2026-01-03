@@ -43,7 +43,7 @@ fun AboutCampusScreen(
                 .verticalScroll(rememberScrollState())
         ) {
 
-            // HEADER IMAGE
+            
             Image(
                 painter = painterResource(id = R.drawable.campus_main_map), // replace with campus image
                 contentDescription = "Campus Image",
@@ -55,7 +55,7 @@ fun AboutCampusScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // TEXT CONTENT
+            
             Column(
                 modifier = Modifier
                     .padding(horizontal = 20.dp),
