@@ -21,7 +21,6 @@ fun SearchScreen(
     onQueryChange: (String) -> Unit,
     onModeChange: (String) -> Unit,
 
-    // ⭐ DEFAULT BEHAVIOUR → open details
     isAddStopMode: Boolean = false,
     onAddStop: (LocationItemModel) -> Unit = {},
 
