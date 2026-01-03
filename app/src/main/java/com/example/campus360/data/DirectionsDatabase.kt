@@ -72,8 +72,6 @@ object DirectionsDatabase {
     ): List<String> {
 
         if (stops.isEmpty()) return listOf(startId)
-
-        // Generate all permutations of stops
         val permutations = stops.permutations()
 
         var bestPath: List<String> = emptyList()
@@ -94,15 +92,14 @@ object DirectionsDatabase {
                     break
                 }
 
-                // add first segment completely
                 if (totalPath.isEmpty()) {
                     totalPath.addAll(segment)
                 } else {
-                    // avoid repeating node
+                
                     totalPath.addAll(segment.drop(1))
                 }
 
-                // compute distance
+                
                 totalDistance += segmentDistance(segment)
 
                 current = next
