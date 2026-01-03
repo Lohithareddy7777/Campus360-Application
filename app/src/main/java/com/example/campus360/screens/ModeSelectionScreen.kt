@@ -26,7 +26,7 @@ fun ModeSelectionScreen(onModeSelected: (String) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())   // ✅ Enable scrolling
+            .verticalScroll(rememberScrollState())   
             .background(
                 Brush.verticalGradient(
                     colors = listOf(Color(0xFFF4F8FF), Color.White)
