@@ -96,7 +96,7 @@ fun GuestHomeScreen(
 
                         FeatureCard(
                             title = "Parking",
-                            subtitle = "Expand your knowledge",
+                            subtitle = "Find parking spots",
                             icon = R.drawable.ic_parking,
                             bgColor = Color(0xFFFB2C36)
                         ) { onOpenCategory("Parking") }
