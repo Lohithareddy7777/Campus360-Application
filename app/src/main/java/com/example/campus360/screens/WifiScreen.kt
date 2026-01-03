@@ -42,7 +42,7 @@ fun WifiScreen(
                 .verticalScroll(rememberScrollState())
         ) {
 
-            // Optional header image (replace with WiFi illustration)
+            
             Image(
                 painter = painterResource(id = R.drawable.campus_main_map),
                 contentDescription = "WiFi Banner",
