@@ -24,12 +24,20 @@ fun NavigationStepsScreen(
     destination: LocationItemModel,
     destinationId: String,
     startId: String,
+    extraStopIds: List<String> = emptyList(),
     onBack: () -> Unit,
     onDestinationReached: () -> Unit
 ) {
-    val steps: List<DirectionStep> = LocationDatabase.getRoute(destinationId, startId)
+    val steps: List<DirectionStep> =
+        if (extraStopIds.isEmpty()) {
+            LocationDatabase.getRoute(destinationId, startId)
+        } else {
+            val orderedDestIds = extraStopIds + destinationId
+            LocationDatabase.getMultiStopRoute(startId, orderedDestIds)
+        }
     var currentStepIndex by rememberSaveable { mutableStateOf(0) }
     val currentStep: DirectionStep? = steps.getOrNull(currentStepIndex)
+
     val currentBlock: String? = currentStep?.block
     val currentFloor: Int? = currentStep?.floor
     val visibleSteps: List<DirectionStep> = remember(currentStepIndex, steps) {

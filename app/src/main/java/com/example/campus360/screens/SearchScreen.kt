@@ -20,6 +20,11 @@ fun SearchScreen(
     query: String,
     onQueryChange: (String) -> Unit,
     onModeChange: (String) -> Unit,
+
+    // ⭐ DEFAULT BEHAVIOUR → open details
+    isAddStopMode: Boolean = false,
+    onAddStop: (LocationItemModel) -> Unit = {},
+
     onLocationSelected: (LocationItemModel) -> Unit
 ) {
     Column(Modifier.fillMaxSize()) {
@@ -49,11 +54,17 @@ fun SearchScreen(
 
             LazyColumn {
                 items(filtered) { item ->
+
                     Text(
                         text = "${item.name} • ${item.block} • ${item.floor}",
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onLocationSelected(item) }
+                            .clickable {
+                                if (isAddStopMode)
+                                    onAddStop(item)
+                                else
+                                    onLocationSelected(item)
+                            }
                             .padding(vertical = 12.dp),
                         style = MaterialTheme.typography.bodyLarge
                     )

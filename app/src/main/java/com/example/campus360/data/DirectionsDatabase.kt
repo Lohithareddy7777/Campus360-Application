@@ -66,6 +66,57 @@ object DirectionsDatabase {
         path.reverse()
         return path
     }
+    fun getOptimizedMultiStopPath(
+        startId: String,
+        stops: List<String>
+    ): List<String> {
+
+        if (stops.isEmpty()) return listOf(startId)
+
+        // Generate all permutations of stops
+        val permutations = stops.permutations()
+
+        var bestPath: List<String> = emptyList()
+        var bestDistance = Int.MAX_VALUE
+
+        for (order in permutations) {
+
+            var totalPath = mutableListOf<String>()
+            var totalDistance = 0
+
+            var current = startId
+
+            for (next in order) {
+                val segment = getShortestPath(current, next)
+
+                if (segment.isEmpty()) {
+                    totalDistance = Int.MAX_VALUE
+                    break
+                }
+
+                // add first segment completely
+                if (totalPath.isEmpty()) {
+                    totalPath.addAll(segment)
+                } else {
+                    // avoid repeating node
+                    totalPath.addAll(segment.drop(1))
+                }
+
+                // compute distance
+                totalDistance += segmentDistance(segment)
+
+                current = next
+            }
+
+            if (totalDistance < bestDistance) {
+                bestDistance = totalDistance
+                bestPath = totalPath
+            }
+        }
+
+        return bestPath
+    }
+
     fun getShortestRouteSteps(startId: String, destId: String): List<DirectionStep> {
         val path = getShortestPath(startId, destId)
         if (path.size < 2) return emptyList()
@@ -156,11 +207,36 @@ object DirectionsDatabase {
             floor = stepFloor
         )
     }
-
     private fun prettyName(nodeId: String): String {
         val loc = LocationDatabase.locations.firstOrNull { it.id == nodeId }
         if (loc != null) return loc.name
 
         return nodeId
     }
+    private fun segmentDistance(path: List<String>): Int {
+        var sum = 0
+        for (i in 0 until path.size - 1) {
+            val edge = GraphDatabase.getEdge(path[i], path[i + 1])
+            sum += edge?.distance ?: 9999
+        }
+        return sum
+    }
+    private fun <T> List<T>.permutations(): List<List<T>> {
+        if (size <= 1) return listOf(this)
+
+        val perms = mutableListOf<List<T>>()
+
+        val element = first()
+        val rest = drop(1).permutations()
+
+        for (perm in rest) {
+            for (i in 0..perm.size) {
+                val newPerm = perm.toMutableList()
+                newPerm.add(i, element)
+                perms.add(newPerm)
+            }
+        }
+        return perms
+    }
+
 }

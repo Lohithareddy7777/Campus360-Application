@@ -27,6 +27,8 @@ fun AppNavigation(
 
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedTab by rememberSaveable { mutableStateOf("home") }
+    var multiStops by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+
 
     val favourites = remember(favouriteIds) {
         favouriteIds.mapNotNull { id ->
@@ -170,7 +172,10 @@ fun AppNavigation(
                     isFavourite = isFav,
                     onBack = { navController.popBackStack() },
                     onToggleFavourite = { onToggleFavourite(id) },
-                    onStartNavigation = { navController.navigate("find_location/$id") }
+                    onStartNavigation = {
+                        multiStops = emptyList()
+                        navController.navigate("find_location/$id")
+                    }
                 )
             }
 
@@ -182,44 +187,78 @@ fun AppNavigation(
 
             composable("events") { EventsScreen(onBack = { navController.popBackStack() }) }
 
+
             // ---------------- FIND LOCATION ----------------
-            // ---------------- FIND LOCATION ----------------
-            // ---------------- FIND LOCATION ----------------
-composable(
-    "find_location/{destId}",
-    arguments = listOf(navArgument("destId") { type = NavType.StringType })
-) { entry ->
-    val destId = entry.arguments?.getString("destId")!!
-    val dest = LocationDatabase.locations.first { it.id == destId }
+            composable(
+                "find_location/{destId}",
+                arguments = listOf(navArgument("destId") { type = NavType.StringType })
+            ) { entry ->
+                val destId = entry.arguments?.getString("destId")!!
+                val dest = LocationDatabase.locations.first { it.id == destId }
 
-    // ✅ Listen for new scanned start IDs while on this screen
-    val startFromQr = scannedStartId
+                // Stops currently selected for this route
+                val currentStops = multiStops
+                val stopLocations = currentStops.mapNotNull { stopId ->
+                    LocationDatabase.locations.find { it.id == stopId }
+                }
 
-    LaunchedEffect(startFromQr) {
-        if (startFromQr != null) {
-            // Clear so we don't re-trigger
-            onConsumedScannedStartId()
+                // Listen for new scanned start IDs while on this screen
+                val startFromQr = scannedStartId
 
-            // Navigate to step-by-step navigation
-            navController.navigate("navigation_steps/$destId/$startFromQr")
-        }
-    }
+                LaunchedEffect(startFromQr) {
+                    if (startFromQr != null) {
+                        // Clear so we don't re-trigger
+                        onConsumedScannedStartId()
 
-    FindLocationScreen(
-        destination = dest,
-        onBack = { navController.popBackStack() },
+                        val stopsParam =
+                            if (currentStops.isNotEmpty()) currentStops.joinToString(",")
+                            else ""
 
-        // Launch QR scanner
-        onScanQr = {
-            onLaunchQrScanner()
-        },
+                        navController.navigate(
+                            "navigation_steps/$destId/$startFromQr/$stopsParam"
+                        )
+                    }
+                }
 
-        // Manual start selection
-        onSelectManual = {
-            navController.navigate("select_manual/$destId")
-        }
-    )
-}
+                FindLocationScreen(
+                    destination = dest,
+                    stops = stopLocations,
+                    onBack = { navController.popBackStack() },
+                    onScanQr = { onLaunchQrScanner() },
+                    onSelectManual = {
+                        navController.navigate("select_manual/$destId")
+                    },
+                    onAddStop = {
+                        navController.navigate("search_add_stop/$destId")
+                    }
+                )
+            }
+            // ---------------- ADD STOP (SEARCH) ----------------
+            composable(
+                "search_add_stop/{destId}",
+                arguments = listOf(navArgument("destId") { type = NavType.StringType })
+            ) { entry ->
+                val destId = entry.arguments?.getString("destId")!!
+
+                SearchScreen(
+                    mode = mode,
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it },
+                    onModeChange = onModeChange,
+
+                    isAddStopMode = true,
+
+                    onAddStop = { loc ->
+                        if (loc.id != destId && !multiStops.contains(loc.id)) {
+                            multiStops = multiStops + loc.id
+                        }
+                        navController.popBackStack()
+                    },
+
+                    onLocationSelected = { }
+                )
+            }
+
 
             // ---------------- SELECT MANUAL ----------------
             composable(
@@ -233,27 +272,38 @@ composable(
                     destination = dest,
                     onBack = { navController.popBackStack() },
                     onStartFrom = { start ->
-                        navController.navigate("navigation_steps/$id/$start")
+                        val stopsParam =
+                            if (multiStops.isNotEmpty()) multiStops.joinToString(",")
+                            else ""
+                        navController.navigate("navigation_steps/$id/$start/$stopsParam")
                     }
                 )
             }
 
             // ---------------- NAVIGATION STEPS ----------------
             composable(
-                "navigation_steps/{destId}/{startId}",
+                "navigation_steps/{destId}/{startId}/{stops}",
                 arguments = listOf(
                     navArgument("destId") { type = NavType.StringType },
-                    navArgument("startId") { type = NavType.StringType }
+                    navArgument("startId") { type = NavType.StringType },
+                    navArgument("stops") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    }
                 )
             ) { entry ->
                 val start = entry.arguments?.getString("startId")!!
                 val destId = entry.arguments?.getString("destId")!!
+                val stopsParam = entry.arguments?.getString("stops") ?: ""
+                val extraStops = stopsParam.split(",").filter { it.isNotBlank() }
+
                 val destination = LocationDatabase.locations.first { it.id == destId }
 
                 NavigationStepsScreen(
                     destination = destination,
                     destinationId = destId,
                     startId = start,
+                    extraStopIds = extraStops,
                     onBack = { navController.popBackStack() },
                     onDestinationReached = {
                         navController.navigate("destination_reached/$destId") {
@@ -262,6 +312,7 @@ composable(
                     }
                 )
             }
+
 
             // ---------------- DESTINATION REACHED ----------------
             composable(

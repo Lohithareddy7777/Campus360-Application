@@ -1,4 +1,3 @@
-// screens/CampusMapScreen.kt
 package com.example.campus360.screens
 
 import androidx.compose.foundation.layout.*

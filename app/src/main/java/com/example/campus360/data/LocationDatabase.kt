@@ -937,6 +937,36 @@ object LocationDatabase {
 
     val startingPoints = listOf(
         StartingPoint(
+            id = "Start-C",
+            name = "C-Block Entrance",
+            block = "C",
+            floor = "Ground Floor"
+        ),
+        StartingPoint(
+            id = "Start-D",
+            name = "D-Block Entrance",
+            block = "D",
+            floor = "Ground Floor"
+        ),
+        StartingPoint(
+            id = "Start-G",
+            name = "G-Block Entrance",
+            block = "G",
+            floor = "Ground Floor"
+        ),
+        StartingPoint(
+            id = "Start-H",
+            name = "H-Block Entrance",
+            block = "H",
+            floor = "Ground Floor"
+        ),
+        StartingPoint(
+            id = "Start-A",
+            name = "A-Block Entrance",
+            block = "A",
+            floor = "Ground Floor"
+        ),
+        StartingPoint(
             id = "Start-J",
             name = "J-Block Entrance",
             block = "J",
@@ -955,9 +985,9 @@ object LocationDatabase {
             floor = "Ground Floor"
         ),
         StartingPoint(
-            id = "Start-C",
-            name = "C-Block Entrance",
-            block = "C",
+            id = "PA-1",
+            name = "Parking Area - A",
+            block = "Outdoor",
             floor = "Ground Floor"
         ),
     )
@@ -984,6 +1014,91 @@ object LocationDatabase {
 
         return listOf(DirectionStep("Walk to your destination", "–"))
     }
+
+    /**
+     * Multi-stop routing:
+     *  - startId: graph node where the user starts
+     *  - destIdsInAnyOrder: list of location/node ids the user wants to visit
+     *
+     * We try all permutations of destIdsInAnyOrder and pick the one with the
+     * lowest total graph distance, using existing DirectionsDatabase / GraphDatabase.
+     */
+    fun getMultiStopRoute(
+        startId: String,
+        destIdsInAnyOrder: List<String>
+    ): List<DirectionStep> {
+        if (destIdsInAnyOrder.isEmpty()) return emptyList()
+
+        val permutations = destIdsInAnyOrder.permutations()
+
+        var bestOrder: List<String>? = null
+        var bestDistance = Int.MAX_VALUE
+
+        for (order in permutations) {
+            var current = startId
+            var total = 0
+            var feasible = true
+
+            for (dest in order) {
+                val path = DirectionsDatabase.getShortestPath(current, dest)
+                if (path.isEmpty()) {
+                    feasible = false
+                    break
+                }
+                total += pathDistance(path)
+                current = dest
+            }
+
+            if (feasible && total < bestDistance) {
+                bestDistance = total
+                bestOrder = order.toList()
+            }
+        }
+
+        val finalOrder = bestOrder ?: destIdsInAnyOrder
+
+        val allSteps = mutableListOf<DirectionStep>()
+        var current = startId
+        for (dest in finalOrder) {
+            val segmentSteps = DirectionsDatabase.getShortestRouteSteps(
+                startId = current,
+                destId = dest
+            )
+            allSteps.addAll(segmentSteps)
+            current = dest
+        }
+        return allSteps
+    }
+
+    // Helpers used only for multi-stop routing
+
+    private fun pathDistance(path: List<String>): Int {
+        if (path.size < 2) return 0
+        var sum = 0
+        for (i in 0 until path.size - 1) {
+            val edge = GraphDatabase.getEdge(path[i], path[i + 1])
+            sum += edge?.distance ?: 9999
+        }
+        return sum
+    }
+
+    private fun <T> List<T>.permutations(): List<List<T>> {
+        if (size <= 1) return listOf(this)
+
+        val result = mutableListOf<List<T>>()
+        val first = first()
+        val subPerms = drop(1).permutations()
+
+        for (perm in subPerms) {
+            for (i in 0..perm.size) {
+                val list = perm.toMutableList()
+                list.add(i, first)
+                result.add(list)
+            }
+        }
+        return result
+    }
+
 
     fun getCampusPoisForMode(mode: String): List<LocationItemModel> {
         return locations.filter { it.poiX != null && it.poiY != null && it.modes.contains(mode) }

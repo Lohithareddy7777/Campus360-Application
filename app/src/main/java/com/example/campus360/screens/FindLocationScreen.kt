@@ -19,11 +19,14 @@ import com.example.campus360.model.LocationItemModel
 @Composable
 fun FindLocationScreen(
     destination: LocationItemModel,
+    stops: List<LocationItemModel>,
     onBack: () -> Unit,
     onScanQr: () -> Unit,
-    onSelectManual: () -> Unit
+    onSelectManual: () -> Unit,
+    onAddStop: () -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
+        // Gradient header background
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -38,7 +41,7 @@ fun FindLocationScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 140.dp) // pushes content below header
+                .padding(top = 140.dp)   // push content under header
                 .padding(16.dp)
         ) {
 
@@ -64,10 +67,50 @@ fun FindLocationScreen(
                     .fillMaxWidth()
                     .height(55.dp)
             ) {
-                Text("Select Manually", fontSize = 16.sp)
+                Text("Select Start Location Manually", fontSize = 16.sp)
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = "Stops to visit (optional)",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color(0xFF1A1A1A)
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            if (stops.isEmpty()) {
+                Text(
+                    text = "No extra stops added.",
+                    color = Color.Gray,
+                    fontSize = 14.sp
+                )
+            } else {
+                Column {
+                    stops.forEach { stop ->
+                        Text(
+                            text = "• ${stop.name}",
+                            fontSize = 14.sp,
+                            color = Color.Black,
+                            modifier = Modifier.padding(vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            OutlinedButton(
+                onClick = onAddStop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+            ) {
+                Text("Add Stop", fontSize = 15.sp)
             }
         }
-
 
         TopAppBar(
             title = {
@@ -92,8 +135,7 @@ fun FindLocationScreen(
                         painter = painterResource(id = R.drawable.ic_back),
                         contentDescription = "Back",
                         tint = Color.White,
-                        modifier = Modifier
-                            .size(30.dp)
+                        modifier = Modifier.size(30.dp)
                     )
                 }
             },

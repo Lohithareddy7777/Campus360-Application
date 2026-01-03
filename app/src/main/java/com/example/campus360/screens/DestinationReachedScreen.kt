@@ -34,8 +34,6 @@ fun DestinationReachedScreen(
                     0xFFFFFFFF
                 )
                 )
-                Spacer(Modifier.height(8.dp))
-                Text(destination.name, color = Color(0xFFFFF5F5))
                 Spacer(Modifier.height(24.dp))
                 OutlinedButton(onClick = onBackHome,
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFFFFF)),
