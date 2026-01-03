@@ -14,8 +14,8 @@ import com.example.campus360.navigation.IndoorMap
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BlockFloorScreen(
-    blockName: String,          // e.g. "C", "G", "J"
-    selectedFloor: Int,         // index used by IndoorMapDatabase
+    blockName: String,          
+    selectedFloor: Int,         
     onFloorChange: (Int) -> Unit,
     onBack: () -> Unit
 ) {
@@ -43,7 +43,7 @@ fun BlockFloorScreen(
         },
 
         floatingActionButton = {
-            // Single FAB with a dropdown menu for the other floors
+        
             Box(contentAlignment = Alignment.BottomEnd) {
                 ExtendedFloatingActionButton(
                     onClick = { isFloorMenuExpanded = !isFloorMenuExpanded },
@@ -60,7 +60,7 @@ fun BlockFloorScreen(
                     expanded = isFloorMenuExpanded,
                     onDismissRequest = { isFloorMenuExpanded = false }
                 ) {
-                    // Show only the *other* floors as options
+                    
                     floorsForBlock
                         .filter { it.floorIndex != currentFloorPlan.floorIndex }
                         .forEach { floorPlan ->
