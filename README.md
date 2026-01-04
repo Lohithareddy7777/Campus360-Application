@@ -7,6 +7,15 @@ require centralized access to academic information, campus navigation, communica
 tools, and administrative services. It includes two user personas and their user
 journeys.
 
+![WhatsApp Image 2026-01-04 at 20 10 45](https://github.com/user-attachments/assets/3966c6b8-ad93-4586-9417-da370f09b7d6)
+![WhatsApp Image 2026-01-04 at 20 06 40](https://github.com/user-attachments/assets/bbd01d34-4e2c-4b74-afcc-818b89e27041)
+![WhatsApp Image 2026-01-04 at 20 10 45 (1)](https://github.com/user-attachments/assets/4c0b45bd-fe82-425d-b62f-c1721c696b53)
+![WhatsApp Image 2026-01-04 at 20 10 45 (2)](https://github.com/user-attachments/assets/112e6a88-2fa7-4780-a072-6587976799e7)
+![WhatsApp Image 2026-01-04 at 20 06 40](https://github.com/user-attachments/assets/e6003f17-b31f-4888-b04a-4ea40de9184c)
+![1](https://github.com/user-attachments/assets/9789c927-31c8-4b0a-8f90-871ac4c11fc1)
+![WhatsApp Image 2026-01-04 at 20 10 45 (4)](https://github.com/user-attachments/assets/0111ae1b-cbbd-42bd-b7d9-c0b267fca500)
+![2](https://github.com/user-attachments/assets/f4ccea95-ab2e-4927-925e-4dfb211ed171)
+
 
 
 ## Architecture Overview
