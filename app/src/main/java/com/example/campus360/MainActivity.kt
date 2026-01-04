@@ -51,14 +51,21 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // ----------------- COMPOSE UI -----------------
         setContent {
             Campus360Theme {
+
                 var showSplash by rememberSaveable { mutableStateOf(true) }
+
                 var selectedMode by rememberSaveable {
                     mutableStateOf(PreferenceManager.getMode(this))
                 }
-                var favouriteIds by rememberSaveable { mutableStateOf(listOf<String>()) }
+
+                // LOAD FAVOURITES ON APP START
+                var favouriteIds by remember {
+                    mutableStateOf(
+                        PreferenceManager.getFavouriteIds(this)
+                    )
+                }
 
                 LaunchedEffect(Unit) {
                     delay(3000)
@@ -79,26 +86,34 @@ class MainActivity : ComponentActivity() {
 
                     else -> {
                         AppNavigation(
-                            mode = selectedMode!!,
-                            onModeChange = { newMode ->
-                                selectedMode = newMode
-                                PreferenceManager.saveMode(this, newMode)
-                            },
-                            favouriteIds = favouriteIds,
-                            onToggleFavourite = { id ->
-                                favouriteIds =
-                                    if (favouriteIds.contains(id)) favouriteIds - id
-                                    else favouriteIds + id
+                            mode = selectedMode ?: "Student",
+                            onModeChange = { mode ->
+                                selectedMode = mode
+                                PreferenceManager.saveMode(this, mode)
                             },
 
-                        
+                            favouriteIds = favouriteIds,
+
+                            onToggleFavourite = { id ->
+                                favouriteIds =
+                                    if (favouriteIds.contains(id))
+                                        favouriteIds - id
+                                    else
+                                        favouriteIds + id
+
+                                // SAVE TO STORAGE
+                                PreferenceManager.saveFavouriteIds(
+                                    this,
+                                    favouriteIds
+                                )
+                            },
+
                             scannedStartId = scannedStartIdState.value,
 
                             onConsumedScannedStartId = {
                                 scannedStartIdState.value = null
                             },
 
-                            
                             onLaunchQrScanner = {
                                 qrLauncher.launch(
                                     Intent(this, QRScannerActivity::class.java)

@@ -1,4 +1,4 @@
-package com.example.campus360.navigation
+package com.example.campus360.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTransformGestures

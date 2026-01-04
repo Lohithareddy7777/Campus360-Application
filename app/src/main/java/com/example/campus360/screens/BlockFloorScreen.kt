@@ -6,10 +6,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import com.example.campus360.R
 import com.example.campus360.data.IndoorMapDatabase
-import com.example.campus360.navigation.IndoorMap
+import com.example.campus360.components.IndoorMap
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

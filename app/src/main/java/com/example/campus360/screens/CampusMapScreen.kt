@@ -3,14 +3,12 @@ package com.example.campus360.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import com.example.campus360.R
 import com.example.campus360.components.POIIcon
 import com.example.campus360.components.TopBar
 import com.example.campus360.model.LocationType
-import com.example.campus360.navigation.IndoorMap
+import com.example.campus360.components.IndoorMap
 import com.example.campus360.data.LocationDatabase
-import com.example.campus360.model.LocationItemModel
 
 @Composable
 fun CampusMapScreen(

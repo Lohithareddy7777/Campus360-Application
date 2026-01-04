@@ -16,7 +16,7 @@ import com.example.campus360.data.LocationDatabase
 import com.example.campus360.model.DirectionStep
 import com.example.campus360.model.LocationItemModel
 import com.example.campus360.navigation.DirectionItem
-import com.example.campus360.navigation.IndoorMap
+import com.example.campus360.components.IndoorMap
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
