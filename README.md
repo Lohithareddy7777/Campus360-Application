@@ -23,9 +23,8 @@ journeys.
 
 ## Architecture Overview
 
+![Architecture](https://github.com/user-attachments/assets/dd4bfd88-c264-4381-b604-319a6c0dfefb)
 
-
-![WhatsApp Image 2026-01-04 at 21 08 21](https://github.com/user-attachments/assets/55948af8-94f4-47db-9ddc-8a93c7aa7173)
 
 The Campus360 application works by using a predefined digital model of the campus buildings to guide users to their desired locations. Instead of relying on GPS, the app uses a graph-based navigation system where important points such as entrances, corridors, stairs, and rooms are represented as nodes, and the pathways between them are represented as edges with distance values. These nodes and connections are defined as Kotlin data class instances (GraphNode and GraphEdge) in a GraphDatabase singleton. When a user selects their current location (manually or via QR code) and chooses a destination, the app applies Dijkstra’s shortest path algorithm to calculate the most efficient route. The calculated path is then visually displayed on the floor plan along with step-by-step navigation instructions, ensuring accurate and easy indoor guidance.
 
